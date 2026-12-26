@@ -23,13 +23,6 @@ window.NA_MODULES.push({
      "captionEn": "A dissected cervical spinal cord from C1 to C4 shows nerve roots, the denticulate ligament, and the vertebral and basilar arteries above. Surface vessels and the C2 and C3 roots are shown in three close-up views."
     },
     {
-     "src": "figures/mod03/figfix-02.jpg",
-     "tagFa": "نخاع در کانال مهره‌ای و اتساع‌ها",
-     "tagEn": "Cord in the vertebral canal and its enlargements",
-     "captionFa": "نمای خلفی تمام طول نخاع، اتساع گردنی و کمری‌خاجی، مخروط نخاعی و دم اسب را نشان می‌دهد. اعصاب نخاعی در هر سطح از کانال مهره‌ای خارج می‌شوند.",
-     "captionEn": "A posterior view of the whole cord shows the cervical and lumbosacral enlargements, conus medullaris and cauda equina. Spinal nerves leave the vertebral canal at each level."
-    },
-    {
      "src": "figures/mod03/figfix-03.jpg",
      "tagFa": "رابطه قطعات نخاع با مهره‌ها",
      "tagEn": "Cord segments in relation to the vertebrae",
@@ -208,13 +201,6 @@ window.NA_MODULES.push({
      "captionEn": "H-shaped grey matter, central canal, grey commissure and anterior, lateral and posterior white columns are labelled. Rootlets and the sensory ganglion flank the segment."
     },
     {
-     "src": "figures/mod03/figfix-24.jpg",
-     "tagFa": "شاخ خلفی گردنی، ماده ژلاتینی و ستون کلارک",
-     "tagEn": "Cervical dorsal horn, substantia gelatinosa and Clarke column",
-     "captionFa": "در برش‌های C3 و C5 دسته‌های گراسیلیس و کونئاتوس، راه لیسائر و ماده ژلاتینی مشخص‌اند. در سطح سینه‌ای ستون کلارک در قاعده شاخ خلفی دیده می‌شود.",
-     "captionEn": "In C3 and C5 sections the gracile and cuneate fasciculi, Lissauer tract and substantia gelatinosa are indicated. At thoracic level Clarke column lies at the dorsal-horn base."
-    },
-    {
      "src": "figures/mod03/figfix-25.jpg",
      "captionEn": "Motor neurons in longitudinal anterior-horn columns supply monosegmental and multisegmental muscles. The anterior root and plexus show the outflow path.",
      "captionFa": "نورون‌های حرکتی در ستون‌های طولی شاخ قدامی، عضلات تک‌قطعه‌ای و چندقطعه‌ای را عصب می‌دهند. ریشه قدامی و شبکه عصبی مسیر خروجی را نشان می‌دهند.",
@@ -259,17 +245,17 @@ window.NA_MODULES.push({
     },
     {
      "src": "figures/mod03/figfix-30.jpg",
-     "tagFa": "جایگاه راه‌های صعودی در برش عرضی",
+     "tagFa": "نقشهٔ جامع راه‌های صعودی (حسی) نخاع در برش عرضی",
      "tagEn": "Positions of ascending tracts in transverse section",
-     "captionFa": "جایگاه راه‌های اسپینوتالامیک قدامی و جانبی، اسپینوسربلار قدامی و خلفی و دسته‌های کونئاتوس و گراسیلیس شماره‌گذاری شده است. راه‌های حسی در پیرامون ماده خاکستری قرار دارند.",
+     "captionFa": "موقعیت دقیق و برچسب‌دار تمام راه‌های صعودی نخاع شامل دسته‌های گراسیلیس و کونئاتوس (ستون خلفی)، اسپینوسربلار خلفی و قدامی، اسپینوتالامیک جانبی (درد و دما) و قدامی (لمس خام) و دستهٔ لیسائر همراه با الگوی تقاطع هر مسیر.",
      "captionEn": "Positions of anterior and lateral spinothalamic, anterior and posterior spinocerebellar, cuneate and gracile tracts are numbered. Sensory tracts surround the grey matter."
     },
     {
      "src": "figures/mod03/figfix-31.jpg",
      "captionEn": "Anterior and lateral corticospinal and rubro-, reticulo-, vestibulo-, tecto- and olivospinal tracts are numbered. Most descending tracts lie in lateral and anterior funiculi.",
-     "captionFa": "راه‌های کورتیکواسپاینال قدامی و جانبی و راه‌های روبرو، رتیکولو، وستیبولو، تکتو و اولیواسپاینال شماره‌گذاری شده‌اند. بیشتر راه‌های نزولی در طناب‌های جانبی و قدامی‌اند.",
+     "captionFa": "موقعیت دقیق و برچسب‌دار تمام راه‌های نزولی نخاع شامل کورتیکواسپاینال جانبی و قدامی، روبروسپاینال، رتیکولواسپاینال پلی و بصل‌النخاعی، وستیبولواسپاینال جانبی و داخلی، تکتواسپاینال و اولیوواسپاینال.",
      "tagEn": "Positions of descending tracts in transverse section",
-     "tagFa": "جایگاه راه‌های نزولی در برش عرضی"
+     "tagFa": "نقشهٔ جامع راه‌های نزولی (حرکتی) نخاع در برش عرضی"
     }
    ],
    "html": "<div class=\"bi-block\"><div class=\"lang-fa\"><p>مادهٔ سفید نخاع در هر طرف به سه طناب یا فونیکولوس <bdi dir=\"ltr\">(Funiculus)</bdi> تقسیم می‌شود. طناب قدامی میان شکاف میانی قدامی و شیار قدامی–طرفی، طناب طرفی میان شیارهای قدامی–طرفی و خلفی–طرفی و طناب خلفی میان شاخ خلفی و شیار میانی خلفی قرار دارد. هر طناب سه دسته راه دارد: راه‌های صعودی که پیام حسی را از نخاع به مغز می‌برند، راه‌های نزولی که فرمان حرکتی و تنظیمی را از مغز به نخاع می‌آورند و رشته‌های بین‌سگمانی <bdi dir=\"ltr\">(Intersegmental Fibers)</bdi> که سگمان‌های مجاور را به هم وصل می‌کنند و در هماهنگی قوس‌های رفلکسی نقش دارند. تقریباً همهٔ رشته‌های حسی واردشونده به نخاع به سه شاخهٔ صعودی، نزولی و جانبی تقسیم می‌شوند: شاخه‌های صعودی و نزولی دو تا سه سگمان بالا و پایین می‌روند و سگمان‌های مجاور را از احساس باخبر می‌کنند و شاخهٔ جانبی وارد مادهٔ خاکستری همان سگمان می‌شود و سیناپس می‌دهد.</p></div><div class=\"lang-en\"><p>The white matter of the cord on each side divides into three funiculi. The anterior funiculus lies between the anterior median fissure and the anterolateral sulcus, the lateral funiculus between the anterolateral and posterolateral sulci, and the posterior funiculus between the posterior horn and the posterior median sulcus. Each funiculus contains three groups of tracts: ascending tracts carrying sensory messages from cord to brain, descending tracts bringing motor and regulatory commands from brain to cord, and intersegmental fibres connecting adjacent segments and coordinating reflex arcs. Almost all sensory fibres entering the cord divide into ascending, descending and collateral branches: the ascending and descending branches run two or three segments up and down, informing neighbouring segments of the sensation, and the collateral enters the grey matter of the same segment and synapses.</p></div></div><div class=\"bi-block\"><div class=\"lang-fa\"><p>راه‌های حسی آگاهانه معمولاً سه نورون دارند: نورون اول در گانگلیون ریشهٔ پشتی، نورون دوم در نخاع یا بصل‌النخاع که آکسونش تقاطع می‌کند و نورون سوم در تالاموس که به قشر حسی پیکری در شکنج پس‌مرکزی می‌رود؛ هر قسمت بدن بخش مشخصی از این قشر را به خود اختصاص داده است، چنان‌که زبان پایین‌تر از صورت و سپس دست و تنه و اندام تحتانی و لگن در سطح داخلی نیمکره قرار می‌گیرند. محل تقاطع نورون دوم کلید بالینی مهمی است: در راه ستون خلفی تقاطع در بصل‌النخاع و در راه اسپاینوتالامیک تقاطع در خود نخاع، نزدیک سطح ورود، رخ می‌دهد؛ به همین دلیل ضایعهٔ یک‌طرفهٔ نخاع حس عمقی همان طرف و درد و حرارت طرف مقابل را از میان می‌برد. راه‌های نزولی نیز دو گروه بزرگ‌اند: راه هرمی قشری‌نخاعی برای حرکت ارادی دقیق و راه‌های غیرهرمی ساقهٔ مغزی برای تون، وضعیت بدن و حرکت خودکار.</p></div><div class=\"lang-en\"><p>Conscious sensory pathways usually have three neurons: the first in the dorsal root ganglion, the second in cord or medulla whose axon decussates, and the third in the thalamus projecting to the somatosensory cortex of the postcentral gyrus; each body part occupies a definite part of this cortex, with tongue below face, then hand, trunk, lower limb and pelvis on the medial hemispheric surface. The site of second-neuron decussation is a key clinical point: in the dorsal column pathway decussation is in the medulla, in the spinothalamic pathway in the cord itself near the entry level; hence a unilateral cord lesion abolishes proprioception on the same side and pain and temperature on the opposite side. Descending tracts also form two large groups: the pyramidal corticospinal tract for precise voluntary movement and the extrapyramidal brainstem tracts for tone, posture and automatic movement.</p></div></div><table class=\"atlas-table\"><thead><tr><th><span class=\"lang-fa\">طناب</span><span class=\"lang-en\">Funiculus</span></th><th><span class=\"lang-fa\">راه‌های صعودی شاخص</span><span class=\"lang-en\">Characteristic ascending tracts</span></th><th><span class=\"lang-fa\">راه‌های نزولی شاخص</span><span class=\"lang-en\">Characteristic descending tracts</span></th></tr></thead><tbody><tr><td><span class=\"lang-fa\">قدامی</span><span class=\"lang-en\">Anterior</span></td><td><span class=\"lang-fa\">اسپاینوتالامیک قدامی (لمس خشن و فشار)</span><span class=\"lang-en\">Anterior spinothalamic (crude touch and pressure)</span></td><td><span class=\"lang-fa\">قشری‌نخاعی قدامی، تکتواسپاینال، وستیبولواسپاینال، رتیکولواسپاینال داخلی</span><span class=\"lang-en\">Anterior corticospinal, tectospinal, vestibulospinal, medial reticulospinal</span></td></tr><tr><td><span class=\"lang-fa\">طرفی</span><span class=\"lang-en\">Lateral</span></td><td><span class=\"lang-fa\">اسپاینوتالامیک طرفی، اسپاینوسربلار قدامی و خلفی</span><span class=\"lang-en\">Lateral spinothalamic, anterior and posterior spinocerebellar</span></td><td><span class=\"lang-fa\">قشری‌نخاعی طرفی، روبرواسپاینال، رتیکولواسپاینال طرفی</span><span class=\"lang-en\">Lateral corticospinal, rubrospinal, lateral reticulospinal</span></td></tr><tr><td><span class=\"lang-fa\">خلفی</span><span class=\"lang-en\">Posterior</span></td><td><span class=\"lang-fa\">گراسیلیس و کونئاتوس (لمس دقیق، ارتعاش، حس عمقی آگاهانه)</span><span class=\"lang-en\">Gracilis and cuneatus (fine touch, vibration, conscious proprioception)</span></td><td><span class=\"lang-fa\">رشته‌های نزولی کوتاه: کاما و سپتومارجینال</span><span class=\"lang-en\">Short descending fibres: comma and septomarginal</span></td></tr></tbody></table><div class=\"note-box\"><div class=\"box-title\"><span class=\"lang-fa\">نکته</span><span class=\"lang-en\">Note</span></div><span class=\"lang-fa\">در جزوه راه‌های نزولی طناب خلفی با نام‌های کاما (اینترفاسیکولاریس)، سمیلوناریس و سپتومارجینال معرفی شده‌اند؛ این‌ها رشته‌های نزولی کوتاهِ شاخه‌های ریشهٔ پشتی و بین‌سگمانی‌اند: کاما در نخاع گردنی و سینه‌ای بالایی میان گراسیلیس و کونئاتوس و سپتومارجینال در نخاع سینه‌ای تحتانی و کمری کنار سپتوم میانی دیده می‌شود و در همهٔ سطوح نخاع قابل مشاهده نیستند.</span><span class=\"lang-en\">The notes introduce the descending posterior-funiculus tracts as comma (interfascicularis), semilunaris and septomarginal; these are short descending fibres of dorsal-root branches and intersegmental fibres: comma in cervical and upper thoracic cord between gracilis and cuneatus, and septomarginal in lower thoracic and lumbar cord beside the median septum, not visible at all cord levels.</span></div><div class=\"note-box\"><div class=\"lang-fa\"><strong>رده‌بندی سه‌گانهٔ حس‌ها:</strong> (۱) <b>برون‌حسی (<bdi>Exteroceptive</bdi>):</b> درد، حرارت، لمس و فشار پوست؛ (۲) <b>عمقی (<bdi>Proprioceptive</bdi>):</b> وضعیت مفاصل، تاندون، عضله و لرزش؛ (۳) <b>درون‌حسی (<bdi>Interoceptive</bdi>):</b> کشش و درد احشایی (مثلاً پرشدن مثانه).</div><div class=\"lang-en\"><strong>Threefold sensory classification:</strong> <b>Exteroceptive</b> (cutaneous pain, temp, touch), <b>Proprioceptive</b> (muscle/joint position, vibration), and <b>Interoceptive</b> (visceral stretch/pain).</div></div>"
@@ -281,7 +267,7 @@ window.NA_MODULES.push({
    "figures": [
     {
      "src": "figures/mod03/figfix-32.jpg",
-     "tagFa": "مسیر ستون خلفی–لمنیسکوس داخلی",
+     "tagFa": "مسیر ستون خلفی–لمنیسکوس داخلی و هسته‌های گراسیلیس و کونئاتوس",
      "tagEn": "Dorsal column–medial lemniscus pathway",
      "captionFa": "الیاف مرتبه اول در دسته‌های گراسیلیس و کونئاتوس بالا می‌روند و در هسته‌های هم‌نام بصل‌النخاع سیناپس می‌دهند. الیاف قوسی داخلی تقاطع کرده و لمنیسکوس داخلی را تا تالاموس و قشر حسی می‌سازند.",
      "captionEn": "First-order fibres ascend in gracile and cuneate fasciculi and synapse in their medullary nuclei. Internal arcuate fibres cross and form the medial lemniscus to thalamus and sensory cortex."
@@ -292,13 +278,6 @@ window.NA_MODULES.push({
      "tagEn": "Conscious and unconscious sensory pathways",
      "captionFa": "مسیر ستون خلفی برای حس وضعیت و لمس دقیق در کنار سیستم قدامی‌جانبی درد و دما نشان داده شده است. الیاف اسپینوسربلار حس عمقی ناآگاهانه را به مخچه می‌رسانند.",
      "captionEn": "The dorsal-column pathway for position sense and fine touch is shown beside the anterolateral pain and temperature system. Spinocerebellar fibres carry unconscious proprioception to the cerebellum."
-    },
-    {
-     "src": "figures/mod03/figfix-34.jpg",
-     "captionEn": "Gracile and cuneate fasciculi in cervical cord reach their medullary nuclei. Internal arcuate fibres cross the midline and form the medial lemniscus.",
-     "captionFa": "دسته‌های گراسیلیس و کونئاتوس در نخاع گردنی به هسته‌های هم‌نام در بصل‌النخاع می‌رسند. الیاف قوسی داخلی از خط وسط گذشته و لمنیسکوس داخلی را تشکیل می‌دهند.",
-     "tagEn": "Gracile and cuneate nuclei in the medulla",
-     "tagFa": "هسته‌های گراسیلیس و کونئاتوس در بصل‌النخاع"
     },
     {
      "src": "figures/mod03/wiki-ascending-pathways-dcml.jpg",
@@ -328,13 +307,6 @@ window.NA_MODULES.push({
      "tagEn": "Cuneocerebellar fibres entering the cerebellum",
      "captionFa": "هسته کونئاتوس و هسته فرعی کونئاتوس و الیاف کونئوسربلار به سوی مخچه نشان داده شده‌اند. این مسیر حس عمقی اندام فوقانی را ناآگاهانه منتقل می‌کند.",
      "captionEn": "Cuneate and accessory cuneate nuclei and cuneocerebellar fibres toward the cerebellum are shown. This pathway carries unconscious proprioception from the upper limb."
-    },
-    {
-     "src": "figures/mod03/figfix-37.jpg",
-     "captionEn": "The posterior spinocerebellar tract at the lateral funiculus periphery and the anterior tract more ventrally are labelled. Gracile and cuneate fasciculi and Lissauer tract are also shown.",
-     "captionFa": "راه اسپینوسربلار خلفی در محیط طناب جانبی و راه قدامی در بخش قدامی‌تر آن مشخص‌اند. دسته‌های گراسیلیس و کونئاتوس و راه لیسائر نیز برچسب خورده‌اند.",
-     "tagEn": "Posterior and anterior spinocerebellar tracts",
-     "tagFa": "راه‌های اسپینوسربلار خلفی و قدامی"
     },
     {
      "src": "figures/mod03/wiki-spinothalamic-pathway.jpg",

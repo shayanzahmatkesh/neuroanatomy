@@ -32,7 +32,7 @@ window.PORTAL_MODULES = {
   "summaryTitleEn": "High-Yield Summary — Neural Histology and the Synapse",
   "sectionCount": 10,
   "quizCount": 50,
-  "figureCount": 60,
+  "figureCount": 49,
   "category": "spinal",
   "loaded": false,
   "dataFile": "js/modules/mod02.js"
@@ -49,7 +49,7 @@ window.PORTAL_MODULES = {
   "summaryTitleEn": "High-Yield Summary — The Spinal Cord and Its Tracts",
   "sectionCount": 12,
   "quizCount": 54,
-  "figureCount": 65,
+  "figureCount": 61,
   "category": "spinal",
   "loaded": false,
   "dataFile": "js/modules/mod03.js"
@@ -66,7 +66,7 @@ window.PORTAL_MODULES = {
   "summaryTitleEn": "High-Yield Summary: Medulla Oblongata and Pons",
   "sectionCount": 12,
   "quizCount": 58,
-  "figureCount": 60,
+  "figureCount": 59,
   "category": "brainstem",
   "loaded": false,
   "dataFile": "js/modules/mod04.js"
@@ -83,7 +83,7 @@ window.PORTAL_MODULES = {
   "summaryTitleEn": "High-Yield Summary: The Cerebellum",
   "sectionCount": 10,
   "quizCount": 48,
-  "figureCount": 57,
+  "figureCount": 51,
   "category": "brainstem",
   "loaded": false,
   "dataFile": "js/modules/mod05.js"
@@ -100,7 +100,7 @@ window.PORTAL_MODULES = {
   "summaryTitleEn": "High-Yield Summary: The Midbrain",
   "sectionCount": 10,
   "quizCount": 47,
-  "figureCount": 45,
+  "figureCount": 38,
   "category": "brainstem",
   "loaded": false,
   "dataFile": "js/modules/mod06.js"
@@ -117,7 +117,7 @@ window.PORTAL_MODULES = {
   "summaryTitleEn": "High-Yield Summary: Diencephalon",
   "sectionCount": 11,
   "quizCount": 50,
-  "figureCount": 57,
+  "figureCount": 52,
   "category": "forebrain",
   "loaded": false,
   "dataFile": "js/modules/mod07.js"
@@ -134,7 +134,7 @@ window.PORTAL_MODULES = {
   "summaryTitleEn": "High-Yield Summary: Telencephalon and Cerebral Cortex",
   "sectionCount": 13,
   "quizCount": 51,
-  "figureCount": 61,
+  "figureCount": 59,
   "category": "forebrain",
   "loaded": false,
   "dataFile": "js/modules/mod08.js"

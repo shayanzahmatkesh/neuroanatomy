@@ -253,13 +253,6 @@ window.NA_MODULES.push({
      "captionEn": "Dissected specimens show the basilar sulcus, facial colliculus, median sulcus of the fourth ventricle, hypoglossal and vagal trigones, olive and pyramid."
     },
     {
-     "src": "figures/mod04/figfix-s7-27.jpg",
-     "tagFa": "نمای جانبی ساقهٔ مغز و مخچه",
-     "tagEn": "Lateral Brainstem and Cerebellum",
-     "captionFa": "نمای جانبی، پل برجسته و بصل‌النخاع را در جلوی مخچه و زیر دیانسفال نشان می‌دهد و محدودهٔ مغز خلفی را مشخص می‌کند.",
-     "captionEn": "The lateral view shows the prominent pons and medulla in front of the cerebellum and below the diencephalon, defining the hindbrain."
-    },
-    {
      "src": "figures/mod04/figfix-s7-28.jpg",
      "tagFa": "نمای جانبی پل و پایهٔ مخچه‌ای میانی",
      "tagEn": "Lateral Pons and Middle Cerebellar Peduncle",

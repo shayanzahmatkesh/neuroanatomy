@@ -256,13 +256,6 @@ window.NA_MODULES.push({
      "tagEn": "Cerebello-dentato-thalamo-cortical pathway",
      "captionFa": "خروجی قشر مخچه از راه هستهٔ دندانه‌ای به هستهٔ شکمی–جانبی تالاموس و سپس به قشر حرکتی و پیش‌حرکتی می‌رسد و فعالیت حرکتی را تعدیل می‌کند.",
      "captionEn": "Cerebellar cortical output passes through the dentate nucleus to the ventrolateral thalamus and then to motor and premotor cortex, modulating motor activity."
-    },
-    {
-     "src": "figures/mod05/figfix-055.jpg",
-     "tagFa": "هستهٔ مادهٔ سفید در مرکز برگچهٔ مخچه",
-     "tagEn": "White-matter core at the center of a cerebellar folium",
-     "captionFa": "هر برگچهٔ مخچه هسته‌ای از مادهٔ سفید (M) دارد که لایهٔ گرانولار (GL) و لایهٔ مولکولی (ML) قشر روی آن قرار گرفته‌اند.",
-     "captionEn": "Each cerebellar folium has a white-matter core (M) covered by the granular (GL) and molecular (ML) layers of cortex."
     }
    ],
    "html": "<div class=\"bi-block\"><div class=\"lang-fa\"><p>در هر نیمکرهٔ مخچه سه یا چهار هسته وجود دارد. بزرگ‌ترین آن‌ها هستهٔ دندانه‌دار (<bdi>dentate nucleus</bdi>) است که به‌صورت کیسه‌ای با جدار چروک‌خورده دیده می‌شود، بیشتر رشته‌های پایهٔ مخچه‌ای فوقانی را می‌سازد و با مخچهٔ جدید در ارتباط است. هسته‌های لخته‌ای‌شکل امبولی‌فرم و کروی‌شکل گلوبوس در داخل خمیدگی هستهٔ دندانه‌دار قرار گرفته‌اند و با مخچهٔ قدیم و راه‌هایی که از نخاع می‌آیند ارتباط دارند. چهارمین و آخرین هسته، هستهٔ فاستیژیال (<bdi>fastigial nucleus</bdi>) است که در جلوی ورمیس فوقانی قرار گرفته و با مخچهٔ باستانی و فلوکولوندولار و راه‌های آمده از گوش داخلی و تعادل در ارتباط است.</p></div><div class=\"lang-en\"><p>Each cerebellar hemisphere contains three or four nuclei. The largest is the dentate nucleus, seen as a pouch with a crumpled wall, forming most fibers of the superior cerebellar peduncle and related to the neocerebellum. The clot-shaped emboliform and sphere-shaped globose nuclei lie inside the curve of the dentate nucleus and relate to the paleocerebellum and pathways from the cord. The fourth and last, the fastigial nucleus, lies in front of the superior vermis and relates to the archicerebellum and flocculonodular lobe and to pathways from the inner ear and balance.</p></div></div><div class=\"bi-block\"><div class=\"lang-fa\"><p>ترتیب هسته‌ها از خارج به داخل چنین است: دندانه‌دار، امبولی‌فرم، گلوبوس و فاستیژیال. آکسون سلول‌های پورکنژ قشر بر این هسته‌ها اثر مهاری دارد و خروجی نهایی مخچه عمدتاً از همین هسته‌ها، به‌ویژه دندانه‌دار از راه پایهٔ فوقانی، خارج می‌شود.</p></div><div class=\"lang-en\"><p>The order of the nuclei from lateral to medial is: dentate, emboliform, globose, and fastigial. Purkinje axons from the cortex inhibit these nuclei, and the final cerebellar output leaves mainly through them, especially the dentate via the superior peduncle.</p></div></div><h3 class=\"sec-subhead\"><span class=\"lang-fa\">مادهٔ سفید مخچه</span><span class=\"lang-en\">Cerebellar White Matter</span></h3><div class=\"bi-block\"><div class=\"lang-fa\"><p>مادهٔ سفید بخش اعظم مخچه را شکل می‌دهد و مانند توده‌ای در داخل آن قرار گرفته است و خود سه دسته می‌شود: رشته‌های هماهنگ‌کننده یا ارتباطی (<bdi>association fibers</bdi>) که شکنج‌های مجاور را به هم وصل می‌کنند؛ رابط‌ها یا کمیسورال (<bdi>commissural fibers</bdi>) که نیمکره‌های مخچه را به هم مرتبط می‌سازند؛ و رشته‌های پرتابی (<bdi>projection fibers</bdi>) که به‌صورت سه پایهٔ مخچه‌ای تحتانی، میانی و فوقانی دیده می‌شوند و مخچه را به ساقهٔ مغز و نخاع وصل می‌کنند.</p></div><div class=\"lang-en\"><p>White matter forms the bulk of the cerebellum as a central mass and divides into three groups: association fibers connecting adjacent folia; commissural fibers connecting the two cerebellar hemispheres; and projection fibers forming the three cerebellar peduncles — inferior, middle, and superior — connecting the cerebellum with the brainstem and cord.</p></div></div><div class=\"table-wrap\"><table class=\"atlas-table\"><thead><tr><th><span class=\"lang-fa\">هسته</span><span class=\"lang-en\">Nucleus</span></th><th><span class=\"lang-fa\">موقعیت و شکل</span><span class=\"lang-en\">Position and shape</span></th><th><span class=\"lang-fa\">بخش مخچه</span><span class=\"lang-en\">Cerebellar division</span></th></tr></thead><tbody><tr><td><span class=\"lang-fa\">دندانه‌دار</span><span class=\"lang-en\">Dentate</span></td><td><span class=\"lang-fa\">خارجی‌ترین و بزرگ‌ترین؛ کیسهٔ چروک‌خورده</span><span class=\"lang-en\">Most lateral and largest; crumpled pouch</span></td><td><span class=\"lang-fa\">جدید</span><span class=\"lang-en\">Neocerebellum</span></td></tr><tr><td><span class=\"lang-fa\">امبولی‌فرم</span><span class=\"lang-en\">Emboliform</span></td><td><span class=\"lang-fa\">داخل خمیدگی دندانه‌دار؛ لخته‌ای‌شکل</span><span class=\"lang-en\">Inside dentate curve; clot-shaped</span></td><td><span class=\"lang-fa\">قدیم</span><span class=\"lang-en\">Paleocerebellum</span></td></tr><tr><td><span class=\"lang-fa\">گلوبوس</span><span class=\"lang-en\">Globose</span></td><td><span class=\"lang-fa\">داخلی‌تر؛ کروی‌شکل</span><span class=\"lang-en\">More medial; sphere-shaped</span></td><td><span class=\"lang-fa\">قدیم</span><span class=\"lang-en\">Paleocerebellum</span></td></tr><tr><td><span class=\"lang-fa\">فاستیژیال</span><span class=\"lang-en\">Fastigial</span></td><td><span class=\"lang-fa\">داخلی‌ترین؛ جلوی ورمیس فوقانی</span><span class=\"lang-en\">Most medial; before superior vermis</span></td><td><span class=\"lang-fa\">باستانی</span><span class=\"lang-en\">Archicerebellum</span></td></tr></tbody></table></div>"
@@ -322,20 +315,6 @@ window.NA_MODULES.push({
    "titleFa": "پایه‌های مخچه‌ای میانی و فوقانی",
    "titleEn": "The Middle and Superior Cerebellar Peduncles",
    "figures": [
-    {
-     "src": "figures/mod05/figfix-022.jpg",
-     "tagFa": "پایه‌های میانی و فوقانی در برش میانی پل",
-     "tagEn": "Middle and superior peduncles in a mid-pontine section",
-     "captionFa": "برش میانی پل، پایهٔ میانی حاوی فیبرهای پونتوسربلار، پایهٔ فوقانی در دیوارهٔ بطن چهارم، هسته‌های پل و عصب سه‌قلو را نشان می‌دهد.",
-     "captionEn": "This mid-pontine section shows the middle peduncle carrying pontocerebellar fibers, the superior peduncle in the wall of the fourth ventricle, pontine nuclei, and the trigeminal nerve."
-    },
-    {
-     "src": "figures/mod05/figfix-032.jpg",
-     "tagFa": "تقاطع پایهٔ فوقانی مخچه",
-     "tagEn": "Decussation of the superior cerebellar peduncle",
-     "captionFa": "در محل اتصال پل و مغز میانی، فیبرهای پایهٔ فوقانی مخچه در خط وسط تقاطع می‌کنند؛ فیبرهای پونتوسربلار در بخش شکمی پل دیده می‌شوند.",
-     "captionEn": "At the pontomesencephalic junction, superior cerebellar peduncle fibers decussate in the midline; pontocerebellar fibers are seen in the ventral pons."
-    },
     {
      "src": "figures/mod05/figfix-034.jpg",
      "tagFa": "پایه‌های مخچه‌ای و اعصاب جمجمه‌ای از کنار",
@@ -399,13 +378,6 @@ window.NA_MODULES.push({
      "tagEn": "Sagittal cerebellum and fibre routes in the peduncles",
      "captionFa": "قاب چپ برش ساژیتال قشر، هسته دندانه‌ای و ماده سفید را در برابر پل و بصل‌النخاع نشان می‌دهد. قاب راست با پیکان‌های رنگی جهت فیبرها را در پایه‌های فوقانی (روسترال)، میانی و کودال مخچه مشخص می‌کند.",
      "captionEn": "The left panel is a sagittal section of cortex, dentate nucleus and white matter facing the pons and medulla. The right panel uses coloured arrows to show fibre direction in the rostral, middle and caudal cerebellar peduncles."
-    },
-    {
-     "src": "figures/mod05/figfix-048.jpg",
-     "tagFa": "عصب وستیبولوکوکلئار و ورودی وستیبولار مخچه",
-     "tagEn": "Vestibulocochlear nerve and vestibular input to the cerebellum",
-     "captionFa": "عصب وستیبولوکوکلئار (VIII) کنار پل و زیتون وارد ساقهٔ مغز می‌شود؛ پیام‌های وستیبولار از راه پایهٔ تحتانی به لوب فلوکولونودولار و هسته‌های وستیبولار می‌رسند.",
-     "captionEn": "The vestibulocochlear nerve (VIII) enters the brainstem beside the pons and olive; vestibular signals reach the flocculonodular lobe and vestibular nuclei via the inferior peduncle."
     }
    ],
    "html": "<div class=\"bi-block\"><div class=\"lang-fa\"><p>کارکرد مخچه هماهنگی حرکات و مهارت‌های حرکتی است؛ راه رفتن و اجرای موسیقی و حرکات دقیق همه تا حد زیادی توسط مخچه انجام و تنظیم می‌شوند. مخچه فرمان حرکت را آغاز نمی‌کند، بلکه با دریافت نسخه‌ای از فرمان قشر از راه پل، و بازخورد حس عمقی ناخودآگاه از نخاع و تعادل از گوش داخلی، خطای حرکت را اصلاح می‌کند؛ به همین دلیل استاد آن را کامپیوتر بدن می‌نامید.</p></div><div class=\"lang-en\"><p>The cerebellum coordinates movements and motor skills; walking, playing music, and precise movements are all largely performed and regulated by it. The cerebellum does not initiate movement commands but, receiving a copy of the cortical command via the pons and unconscious proprioceptive feedback from the cord and balance signals from the inner ear, corrects movement error — hence the teacher's name for it, the body's computer.</p></div></div><div class=\"bi-block\"><div class=\"lang-fa\"><p>سه بخش فیزیولوژیک مخچه سه کارکرد را تقسیم می‌کنند: مخچهٔ باستانی و هستهٔ فاستیژیال تعادل و حرکات چشم را با ورودی دهلیزی تنظیم می‌کنند؛ مخچهٔ قدیم و هسته‌های امبولی‌فرم و گلوبوس با حس عمقی ناخودآگاه نخاع، تون و وضعیت تنه و اندام‌ها را هماهنگ می‌کنند؛ و مخچهٔ جدید و هستهٔ دندانه‌دار با ورودی قشری از راه پل، مهارت و دقت حرکات ظریف اندام‌ها را تنظیم می‌کند.</p></div><div class=\"lang-en\"><p>The three physiological divisions share three functions: the archicerebellum and fastigial nucleus regulate balance and eye movements with vestibular input; the paleocerebellum with emboliform and globose nuclei coordinates tone and posture of trunk and limbs using unconscious spinal proprioception; and the neocerebellum with the dentate nucleus, receiving cortical input via the pons, regulates skill and precision of fine limb movements.</p></div></div><div class=\"clinical-box\"><div class=\"box-title\"><span class=\"lang-fa\">نکتهٔ بالینی</span><span class=\"lang-en\">Clinical Note</span></div><div class=\"bi-block\"><div class=\"lang-fa\"><p>ضایعهٔ مخچه به‌جای فلج، ناهماهنگی می‌دهد: آتاکسی و راه رفتن نامتعادل، دیسمتری و خطا در رسیدن به هدف، لرزش قصدی هنگام نزدیک شدن به هدف، دیس‌دیادوکوکینزی در حرکات متناوب سریع و گفتار بریده‌بریده. نشانه‌ها معمولاً در همان سمت ضایعه‌اند، زیرا ورودی و خروجی مخچه هر دو متقاطع می‌شوند. ضایعهٔ ورمیس بیشتر تعادل تنه و راه رفتن و ضایعهٔ نیمکره بیشتر هماهنگی اندام همان سمت را مختل می‌کند.</p></div><div class=\"lang-en\"><p>A cerebellar lesion causes incoordination rather than paralysis: ataxia with unsteady gait, dysmetria with errors in reaching a target, intention tremor near the target, dysdiadochokinesia of rapid alternating movements, and scanning speech. Signs are usually on the same side as the lesion, because both cerebellar input and output cross. Vermis lesions disturb trunk balance and gait most, hemisphere lesions the coordination of the ipsilateral limbs.</p></div></div></div><div class=\"note-box\"><div class=\"box-title\"><span class=\"lang-fa\">نکته</span><span class=\"lang-en\">Note</span></div><div class=\"bi-block\"><div class=\"lang-fa\"><p>تنها خروجی قشر مخچه آکسون مهاری سلول پورکنژ بر هسته‌های عمقی است؛ پس افزایش فعالیت قشر، خروجی هسته‌های عمقی را کم می‌کند و این منطق مهاری، اساس تنظیم دقیق زمان‌بندی حرکت در مخچه است.</p></div><div class=\"lang-en\"><p>The only output of the cerebellar cortex is the inhibitory Purkinje axon onto the deep nuclei; increased cortical activity therefore reduces deep nuclear output, and this inhibitory logic underlies precise timing of movement in the cerebellum.</p></div></div></div>"
@@ -430,13 +402,6 @@ window.NA_MODULES.push({
      "captionEn": "This posterior view shows the locus coeruleus, medial eminence, facial colliculus, vestibular area, striae medullares, and hypoglossal and vagal trigones in the fourth-ventricular floor."
     },
     {
-     "src": "figures/mod05/figfix-025.jpg",
-     "tagFa": "گردش مایع مغزی–نخاعی و شبکهٔ کوروئید بطن چهارم",
-     "tagEn": "CSF circulation and choroid plexus of the fourth ventricle",
-     "captionFa": "مایع مغزی–نخاعی در شبکه‌های کوروئید ساخته می‌شود، از بطن‌ها و منفذ میانی بطن چهارم به سیسترن مخچه‌ای–بصل‌النخاعی و فضای زیرعنکبوتیه می‌رود و از گرانولاسیون‌های عنکبوتیه جذب می‌شود.",
-     "captionEn": "CSF is produced by the choroid plexuses, flows through the ventricles and median aperture of the fourth ventricle into the cerebellomedullary cistern and subarachnoid space, and is absorbed through arachnoid granulations."
-    },
-    {
      "src": "figures/mod05/figfix-037.jpg",
      "tagFa": "شبکهٔ کوروئید بطن چهارم در بافت‌شناسی",
      "tagEn": "Choroid plexus of the fourth ventricle in histology",
@@ -458,13 +423,6 @@ window.NA_MODULES.push({
    "titleFa": "نواحی کف بطن چهارم: لوکوس سرولئوس، ناحیهٔ دهلیزی و پوسترما",
    "titleEn": "Regions of the Fourth-Ventricular Floor: Locus Coeruleus, Vestibular Area, and Area Postrema",
    "figures": [
-    {
-     "src": "figures/mod05/figfix-009.jpg",
-     "tagFa": "کف بطن چهارم در نمای خلفی ساقهٔ مغز",
-     "tagEn": "Floor of the fourth ventricle in posterior view of the brainstem",
-     "captionFa": "با برداشتن مخچه، کف بطن چهارم میان پایه‌های مخچه‌ای و رِسِس و منفذ جانبی آن آشکار می‌شود؛ برجستگی‌های کونئات و گراسیل در پایین قرار دارند.",
-     "captionEn": "With the cerebellum removed, the fourth-ventricular floor is exposed between the cerebellar peduncles, with its lateral recess and aperture; cuneate and gracile tubercles lie below."
-    },
     {
      "src": "figures/mod05/figfix-017.jpg",
      "tagFa": "لوکوس سرولئوس در برش پل فوقانی",

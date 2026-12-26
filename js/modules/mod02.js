@@ -16,13 +16,6 @@ window.NA_MODULES.push({
    "titleEn": "Nervous Tissue and the Neuron: The Structural and Functional Unit",
    "figures": [
     {
-     "src": "figures/mod02/fig-002.jpg",
-     "tagFa": "طبقه‌بندی نورون‌ها بر اساس زائده‌ها",
-     "tagEn": "Classification of neurons by processes",
-     "captionFa": "چهار ستون، نورون بدون آکسونِ پرشاخه، نورون دوقطبی با جسم سلولی مرکزی، نورون تک‌قطبی و نورون چندقطبی بنفش با دندریت‌های فراوان را کنار هم قرار می‌دهند.",
-     "captionEn": "Four columns compare a highly branched anaxonic neuron, a bipolar neuron with a central cell body, a unipolar neuron, and a purple multipolar neuron with many dendrites."
-    },
-    {
      "src": "figures/mod02/figfix-002.jpg",
      "tagFa": "ساختار یک نورون نمونه",
      "tagEn": "Structure of a typical neuron",
@@ -31,9 +24,9 @@ window.NA_MODULES.push({
     },
     {
      "src": "figures/mod02/figfix-003.jpg",
-     "tagFa": "جسم سلولی و اجسام نیسل",
+     "tagFa": "ساختار کامل نورون حرکتی: جسم سلولی، اجسام نیسل، قطعهٔ آغازین و میلین",
      "tagEn": "Cell body and Nissl substance",
-     "captionFa": "در برش بافتی، جسم سلولی بزرگ نورون با هستهٔ روشن و مادهٔ نیسل بازوفیل در سیتوپلاسم مشخص است.",
+     "captionFa": "نورون چندقطبی نمونه شامل جسم سلولی با اجسام نیسل و هستهٔ درشت، دندریت‌ها، مخروط و قطعهٔ آغازین آکسون، غلاف میلین، گرهٔ رانویه و پایانه‌های سیناپسی.",
      "captionEn": "In this tissue section the large neuronal cell body shows a pale nucleus and basophilic Nissl substance in its cytoplasm."
     },
     {
@@ -70,13 +63,6 @@ window.NA_MODULES.push({
      "tagEn": "Neurons and neuropil with silver staining",
      "captionFa": "جسم‌های سلولی نارنجی نورون‌ها و زوائد بلند آن‌ها شبکهٔ متراکم نوروپیل را می‌سازند و هسته‌های گلیال میان آن‌ها پراکنده‌اند.",
      "captionEn": "Orange neuron cell bodies and their long processes form the dense neuropil, with glial nuclei scattered between them."
-    },
-    {
-     "src": "figures/mod02/figfix-009.jpg",
-     "tagFa": "لایه‌های مخچه و نورون‌ها",
-     "tagEn": "Cerebellar layers and neurons",
-     "captionFa": "لایهٔ مولکولی، ردیف سلول‌های پورکنژ و لایهٔ دانه‌دار پرسلول مخچه در کنار هم دیده می‌شوند.",
-     "captionEn": "The molecular layer, the row of Purkinje cells, and the densely cellular granular layer of the cerebellum."
     }
    ],
    "html": "<div class=\"bi-block\"><div class=\"lang-fa\"><p>از نظر بافت‌شناسی، سیستم عصبی از دو بخش نورون و نوروگلیا تشکیل شده است. نورون‌ها یا سلول‌های عصبی <bdi dir=\"ltr\">(Neuron)</bdi> واحدهای عملکردی و ساختاری سیستم عصبی‌اند و برای تحریک‌پذیری و انتقال تحریک به منطقه‌ای دور از خود تخصص یافته‌اند. هر نورون جسم سلولی، هسته و سیتوپلاسم دارد و زوائدی از آن بیرون می‌آید که پیام را دریافت یا ارسال می‌کنند. در جزوهٔ کلاس تعداد نورون‌ها ده به توان دوازده ذکر شده است؛ این عدد برآورد قدیمی است و شمارش‌های جدید تعداد نورون‌های مغز انسان را حدود ۸۶ میلیارد می‌دانند. نکتهٔ اساسی آن است که نورون‌ها، برخلاف بیشتر سلول‌های بدن، پس از تمایز عمدتاً تقسیم نمی‌شوند و از دست رفتن آن‌ها جبران‌پذیر نیست؛ به همین دلیل حفاظت گلیا و سد خونی–مغزی از آن‌ها حیاتی است.</p></div><div class=\"lang-en\"><p>Histologically, the nervous system consists of two components, neurons and neuroglia. Neurons, or nerve cells, are the functional and structural units of the nervous system, specialised for excitability and for conducting excitation to a region distant from themselves. Every neuron has a cell body, a nucleus and cytoplasm, with processes extending from it that receive or send messages. The class notes give the number of neurons as ten to the twelfth power; this is an older estimate, and modern counts put the number of neurons in the human brain at about 86 billion. The essential point is that neurons, unlike most body cells, largely do not divide after differentiation and their loss is not replaced; that is why protection by glia and the blood–brain barrier is vital for them.</p></div></div><div class=\"bi-block\"><div class=\"lang-fa\"><p>هستهٔ نورون مرکز کنترل سلول است و ویژگی آن در نورون‌ها درشت و گرد بودن، کروماتین رشته‌ای ظریف و پراکنده و داشتن یک یا چند هستک برجسته است؛ این ظاهر «چشم جغدی» نشانهٔ فعالیت رونویسی بالا برای ساخت پروتئین‌های لازم برای حفظ زوائد بلند سلول است. سیتوپلاسم جسم سلولی شبکهٔ آندوپلاسمی خشن فراوان دارد که با ریبوزوم‌های آزاد همراه است و در رنگ‌آمیزی‌های معمول به صورت توده‌های بازوفیل به نام اجسام نیسل <bdi dir=\"ltr\">(Nissl Bodies)</bdi> دیده می‌شود؛ فراوانی آن‌ها نشان‌دهندهٔ فعالیت سلول در ساخت پروتئین و میانجی‌های شیمیایی است. هنگامی که به جسم سلولی یا آکسون آن آسیب برسد، اجسام نیسل پراکنده و ناپدید می‌شوند که کروماتولیز <bdi dir=\"ltr\">(Chromatolysis)</bdi> نام دارد و نشانهٔ واکنش سلول به آسیب و تلاش برای بازسازی است. شکل جسم سلولی با عملکرد آن متفاوت است و می‌تواند دوکی، هرمی، ستاره‌ای یا کروی باشد.</p></div><div class=\"lang-en\"><p>The neuronal nucleus is the control centre of the cell and in neurons is characteristically large and round, with fine, dispersed chromatin and one or more prominent nucleoli; this “owl’s eye” appearance signals high lecture reviewional activity to make the proteins needed to maintain the cell’s long processes. The cytoplasm of the cell body contains abundant rough endoplasmic reticulum with free ribosomes, seen in routine stains as basophilic clumps called Nissl bodies; their abundance indicates the cell’s activity in making proteins and chemical transmitters. When the cell body or its axon is injured, the Nissl bodies disperse and disappear — chromatolysis — a sign of the cell’s reaction to injury and attempt at repair. The shape of the cell body varies with function and may be fusiform, pyramidal, stellate or spherical.</p></div></div><div class=\"bi-block\"><div class=\"lang-fa\"><p>نورون از نظر سازمان کلی سه قسمت دارد: دندریت‌ها که سطح گیرنده‌اند، جسم سلولی که مرکز متابولیک و یکپارچه‌ساز است و آکسون که پیام را از جسم سلولی به سوی سلول بعدی، عضله یا غده می‌برد. این قطبیت عملکردی، یعنی دریافت در یک سو و ارسال در سوی دیگر، مبنای جهت جریان اطلاعات در همهٔ مدارهای عصبی است و در سیناپس به صورت یک‌طرفه بودن انتقال در سیناپس شیمیایی ظاهر می‌شود. در ادامهٔ این ماژول هر یک از این اجزا، سپس نوروگلیا و سرانجام سیناپس بررسی می‌شود.</p></div><div class=\"lang-en\"><p>In overall organisation a neuron has three parts: the dendrites, which are the receptive surface; the cell body, which is the metabolic and integrating centre; and the axon, which carries the message from the cell body toward the next cell, muscle or gland. This functional polarity — reception at one end and transmission at the other — underlies the direction of information flow in all neural circuits and appears at the synapse as the one-way transmission of the chemical synapse. In the rest of this module each of these components, then the neuroglia, and finally the synapse are examined.</p></div></div><div class=\"reference-box\"><div class=\"box-title\"><span class=\"lang-fa\">رفرنس</span><span class=\"lang-en\">Reference</span></div><span class=\"lang-fa\">در جانکوئیرا، اجسام نیسل همان شبکهٔ آندوپلاسمی خشن و ریبوزوم‌های آزادند و در دندریت‌ها نیز، برخلاف آکسون، دیده می‌شوند؛ نبودن آن‌ها در آکسون یکی از کلیدهای تشخیص آکسون از دندریت در مقاطع بافتی است.</span><span class=\"lang-en\">In Junqueira, Nissl bodies are the rough endoplasmic reticulum and free ribosomes, and they are present in dendrites as well, unlike in the axon; their absence from the axon is one of the keys to distinguishing axon from dendrite in tissue sections.</span></div>"
@@ -129,13 +115,6 @@ window.NA_MODULES.push({
      "captionEn": "Dendritic spines are classified by neck length and head size into thin, mushroom, and stubby types."
     },
     {
-     "src": "figures/mod02/figfix-016.jpg",
-     "tagFa": "درخت دندریتی سلول پورکنژ",
-     "tagEn": "Purkinje cell dendritic tree",
-     "captionFa": "درخت دندریتی پهن و پرشاخهٔ سلول پورکنژ در لایهٔ مولکولی مخچه گسترش یافته است.",
-     "captionEn": "The broad, richly branched dendritic tree of a Purkinje cell spreads through the cerebellar molecular layer."
-    },
-    {
      "src": "figures/mod02/figfix-017.jpg",
      "tagFa": "دندریت، جسم سلولی و تپهٔ آکسونی",
      "tagEn": "Dendrites, cell body and axon hillock",
@@ -158,25 +137,11 @@ window.NA_MODULES.push({
      "captionEn": "A Schwann cell wraps around the axon, forming the compact membrane layers of the myelin sheath."
     },
     {
-     "src": "figures/mod02/figfix-019.jpg",
-     "tagFa": "قطعهٔ آغازین و آکسون میلین‌دار",
-     "tagEn": "Initial segment and myelinated axon",
-     "captionFa": "آکسون پس از قطعهٔ آغازین بدون میلین، با غلاف میلین و گره‌های رانویه ادامه می‌یابد.",
-     "captionEn": "After the unmyelinated initial segment, the axon continues with a myelin sheath and nodes of Ranvier."
-    },
-    {
      "src": "figures/mod02/figfix-020.jpg",
      "tagFa": "انتقال آکسونی",
      "tagEn": "Axonal transport",
      "captionFa": "موتورهای مولکولی روی میکروتوبول‌های آکسون، وزیکول‌ها و اندامک‌ها را در جهت رفت و برگشت جابه‌جا می‌کنند.",
      "captionEn": "Molecular motors move vesicles and organelles in both directions along axonal microtubules."
-    },
-    {
-     "src": "figures/mod02/figfix-021.jpg",
-     "tagFa": "پایانهٔ آکسونی و سیناپس",
-     "tagEn": "Axon terminal and synapse",
-     "captionFa": "پایانهٔ آکسونی پر از وزیکول‌های سیناپسی و میتوکندری، روبه‌روی غشای پس‌سیناپسی قرار گرفته است.",
-     "captionEn": "The axon terminal, filled with synaptic vesicles and mitochondria, faces the postsynaptic membrane."
     },
     {
      "src": "figures/mod02/figfix-022.jpg",
@@ -215,39 +180,11 @@ window.NA_MODULES.push({
    "titleEn": "Classification of Neurons",
    "figures": [
     {
-     "src": "figures/mod02/figfix-026.jpg",
-     "tagFa": "نورون حسی، حرکتی و بینابینی",
-     "tagEn": "Sensory, motor and interneurons",
-     "captionFa": "نورون حسی تک‌قطبی کاذب، نورون حرکتی چندقطبی و نورون بینابینی (عمدتاً چندقطبی در CNS) از نظر عملکرد و شکل مقایسه شده‌اند.",
-     "captionEn": "A pseudounipolar sensory neuron, a multipolar motor neuron, and a CNS interneuron (typically multipolar) compared by function and form."
-    },
-    {
-     "src": "figures/mod02/figfix-027.jpg",
-     "tagFa": "نورون تک‌قطبی کاذب حسی",
-     "tagEn": "Pseudounipolar sensory neuron",
-     "captionFa": "یک زائدهٔ کوتاه از جسم سلولی بیرون می‌آید و به دو شاخهٔ محیطی و مرکزی تقسیم می‌شود.",
-     "captionEn": "A short process leaves the cell body and splits into peripheral and central branches."
-    },
-    {
-     "src": "figures/mod02/figfix-028.jpg",
-     "tagFa": "نورون دوقطبی",
-     "tagEn": "Bipolar neuron",
-     "captionFa": "جسم سلولی کشیدهٔ نورون دوقطبی دو زائده با طول مشابه در دو سوی خود دارد.",
-     "captionEn": "The elongated cell body of a bipolar neuron bears two processes of similar length on opposite sides."
-    },
-    {
-     "src": "figures/mod02/figfix-029.jpg",
-     "tagFa": "نورون چندقطبی حرکتی",
-     "tagEn": "Multipolar motor neuron",
-     "captionFa": "دندریت‌های کوتاه متعدد دور جسم سلولی و یک آکسون بلند، ویژگی نورون حرکتی چندقطبی است.",
-     "captionEn": "Many short dendrites around the cell body and one long axon characterize the multipolar motor neuron."
-    },
-    {
-     "src": "figures/mod02/figfix-030.jpg",
-     "tagFa": "نورون بدون آکسون مشخص",
-     "tagEn": "Anaxonic neuron",
-     "captionFa": "در نورون بدون آکسون، دندریت‌های پرشاخه دور جسم سلولی قرار دارند و آکسون مشخصی از آن‌ها قابل تفکیک نیست.",
-     "captionEn": "In an anaxonic neuron, richly branched dendrites surround the cell body and no distinct axon can be separated from them."
+     "src": "figures/mod02/custom-neuron-types-fa-en.jpg",
+     "tagFa": "طبقه‌بندی ریخت‌شناختی و عملکردی نورون‌ها",
+     "tagEn": "Morphological and functional classification of neurons",
+     "captionFa": "مقایسهٔ چهار الگوی ساختاری نورون‌ها: چندقطبی (حرکتی و بیشتر بینابینی‌های CNS)، تک‌قطبی کاذب (نورون‌های حسی DRG)، دوقطبی (حواس ویژه شامل شبکیه، بویایی و CN VIII) و بدون آکسون (آماکرین شبکیه).",
+     "captionEn": "Comparison of the four structural neuron types: multipolar, pseudounipolar (DRG sensory), bipolar (special senses), and anaxonic (retinal amacrine)."
     },
     {
      "src": "figures/mod02/figfix-031.jpg",
@@ -429,13 +366,6 @@ window.NA_MODULES.push({
      "captionEn": "A type 1 terminal with round vesicles and thick postsynaptic density contrasts with type 2, with flattened vesicles and a thin density."
     },
     {
-     "src": "figures/mod02/figfix-052.jpg",
-     "tagFa": "آزادسازی وزیکول و چرخهٔ آن",
-     "tagEn": "Vesicle release and recycling",
-     "captionFa": "پایانهٔ پیش‌سیناپسی با وزیکول‌های ناقل و کانال‌های کلسیم، ناقل را به شکاف آزاد می‌کند و غشای وزیکول بازیافت می‌شود.",
-     "captionEn": "The presynaptic terminal, with transmitter vesicles and calcium channels, releases transmitter into the cleft and recycles vesicle membrane."
-    },
-    {
      "src": "figures/mod02/wiki-chemical-synapse.jpg",
      "tagFa": "شماتیک سیناپس شیمیایی و اگزوسیتوز وزیکول‌ها",
      "tagEn": "Chemical Synapse & Vesicle Exocytosis",
@@ -451,25 +381,11 @@ window.NA_MODULES.push({
    "titleEn": "The Electrical Synapse and Comparison of the Two Synapse Types",
    "figures": [
     {
-     "src": "figures/mod02/figfix-053.jpg",
-     "tagFa": "اتصال شکافی و کانکسون",
-     "tagEn": "Gap junction and connexon",
-     "captionFa": "دو غشای پلاسمایی با فاصلهٔ ۲ تا ۴ نانومتر، کانکسون‌های ساخته‌شده از کانکسین را روبه‌روی هم دارند و کانال آب‌دوست پیوسته می‌سازند.",
-     "captionEn": "Two plasma membranes 2–4 nm apart bear aligned connexons built from connexin, forming a continuous hydrophilic channel."
-    },
-    {
      "src": "figures/mod02/figfix-054.jpg",
      "tagFa": "مقایسهٔ سیناپس الکتریکی و شیمیایی",
      "tagEn": "Electrical versus chemical synapse",
      "captionFa": "در سیناپس الکتریکی یون‌ها مستقیم از اتصال شکافی می‌گذرند، اما در سیناپس شیمیایی ناقل عصبی از شکاف سیناپسی عبور می‌کند.",
      "captionEn": "At an electrical synapse ions pass directly through gap junctions, whereas at a chemical synapse neurotransmitter crosses the synaptic cleft."
-    },
-    {
-     "src": "figures/mod02/wiki-gap-junction-connexon.png",
-     "tagFa": "ساختار مولکولی اتصال شکافی و کانکسون",
-     "tagEn": "Gap Junction & Connexon Architecture",
-     "captionFa": "هر کانال اتصال شکافی از دو همی‌کانال (کانکسون) با ۶ زیرواحد کانکسین ساخته می‌شود و عبور سریع یون‌ها را در سیناپس الکتریکی ممکن می‌کند (Wikimedia Commons، مالکیت عمومی).",
-     "captionEn": "Each gap junction channel comprises two opposed connexons of six connexin subunits for direct ionic coupling in electrical synapses (Wikimedia Commons, Public Domain)."
     }
    ],
    "html": "<div class=\"bi-block\"><div class=\"lang-fa\"><p>در سیناپس الکتریکی <bdi dir=\"ltr\">(Electrical Synapse)</bdi> سلول پیش‌سیناپسی و پس‌سیناپسی از طریق اتصال‌هایی به نام اتصال شکافی <bdi dir=\"ltr\">(Gap Junction)</bdi> به هم متصل‌اند و یون‌ها و مولکول‌های کوچک مستقیماً از کانال‌های این اتصال، که از پروتئین کانکسین ساخته شده‌اند، عبور می‌کنند. فاصلهٔ دو غشا در اینجا بسیار کمتر از شکاف سیناپس شیمیایی است و انتقال تقریباً بدون تأخیر و معمولاً دوطرفه انجام می‌شود. استاد گفت این سیناپس‌ها بیشتر در ماهیچهٔ قلبی و بعضی ماهیچه‌های صاف دیده می‌شوند؛ در سیستم عصبی نیز در مدارهایی که هم‌زمانی شلیک مهم است، مانند برخی اینترنورون‌های مهاری قشر و هسته‌های ساقهٔ مغز و شبکیه، فراوان‌اند و هماهنگی سریع گروهی از نورون‌ها را ممکن می‌کنند.</p></div><div class=\"lang-en\"><p>In the electrical synapse the presynaptic and postsynaptic cells are connected by gap junctions, and ions and small molecules pass directly through the channels of these junctions, built from connexin protein. The distance between the two membranes here is far less than the chemical synaptic cleft, and transmission occurs almost without delay and usually in both directions. The teacher said these synapses are seen mostly in cardiac muscle and some smooth muscle; in the nervous system they are also abundant in circuits where synchronous firing matters, such as some cortical inhibitory interneurons, brainstem nuclei and the retina, enabling rapid coordination of groups of neurons.</p></div></div><table class=\"atlas-table\"><thead><tr><th><span class=\"lang-fa\">ویژگی</span><span class=\"lang-en\">Feature</span></th><th><span class=\"lang-fa\">سیناپس شیمیایی</span><span class=\"lang-en\">Chemical synapse</span></th><th><span class=\"lang-fa\">سیناپس الکتریکی</span><span class=\"lang-en\">Electrical synapse</span></th></tr></thead><tbody><tr><td><span class=\"lang-fa\">واسطهٔ انتقال</span><span class=\"lang-en\">Transmission medium</span></td><td><span class=\"lang-fa\">میانجی شیمیایی در شکاف</span><span class=\"lang-en\">Chemical transmitter in the cleft</span></td><td><span class=\"lang-fa\">جریان یونی از اتصال شکافی</span><span class=\"lang-en\">Ionic current through gap junction</span></td></tr><tr><td><span class=\"lang-fa\">جهت انتقال</span><span class=\"lang-en\">Direction</span></td><td><span class=\"lang-fa\">یک‌طرفه</span><span class=\"lang-en\">One-way</span></td><td><span class=\"lang-fa\">معمولاً دوطرفه</span><span class=\"lang-en\">Usually two-way</span></td></tr><tr><td><span class=\"lang-fa\">تأخیر</span><span class=\"lang-en\">Delay</span></td><td><span class=\"lang-fa\">دارد (آزادسازی و انتشار)</span><span class=\"lang-en\">Present (release and diffusion)</span></td><td><span class=\"lang-fa\">تقریباً ندارد</span><span class=\"lang-en\">Almost none</span></td></tr><tr><td><span class=\"lang-fa\">تقویت و وارونگی پیام</span><span class=\"lang-en\">Amplification and sign change</span></td><td><span class=\"lang-fa\">ممکن است</span><span class=\"lang-en\">Possible</span></td><td><span class=\"lang-fa\">ممکن نیست</span><span class=\"lang-en\">Not possible</span></td></tr><tr><td><span class=\"lang-fa\">مثال</span><span class=\"lang-en\">Example</span></td><td><span class=\"lang-fa\">بیشتر سیناپس‌های مغز و اتصال عصبی–عضلانی</span><span class=\"lang-en\">Most brain synapses and the neuromuscular junction</span></td><td><span class=\"lang-fa\">قلب، عضلهٔ صاف، برخی مدارهای هم‌زمان</span><span class=\"lang-en\">Heart, smooth muscle, some synchronous circuits</span></td></tr></tbody></table><div class=\"bi-block\"><div class=\"lang-fa\"><p>دو نوع سیناپس رقیب یکدیگر نیستند، بلکه مکمل‌اند: سیناپس شیمیایی انعطاف، تقویت و پلاستیسیته می‌دهد و مبنای یادگیری است و سیناپس الکتریکی سرعت و هم‌زمانی می‌دهد و مبنای ریتم‌های عصبی و هماهنگی گروهی است. در بسیاری از مدارها هر دو نوع کنار هم دیده می‌شوند و حتی یک پایانه می‌تواند هر دو سازوکار را داشته باشد. اتصال عصبی–عضلانی نمونهٔ کلاسیک سیناپس شیمیایی محیطی است که میانجی آن استیل‌کولین و گیرندهٔ آن نیکوتینی است و سم‌ها و داروهای بسیاری، از کورار تا مهارکننده‌های استیل‌کولین‌استراز، روی آن اثر می‌گذارند.</p></div><div class=\"lang-en\"><p>The two synapse types are not rivals but complements: the chemical synapse gives flexibility, amplification and plasticity and is the basis of learning, while the electrical synapse gives speed and synchrony and is the basis of neural rhythms and group coordination. In many circuits both types are seen side by side, and a single terminal can even possess both mechanisms. The neuromuscular junction is the classical example of a peripheral chemical synapse, whose transmitter is acetylcholine and receptor nicotinic, acted on by many toxins and drugs from curare to acetylcholinesterase inhibitors.</p></div></div><div class=\"clinical-box\"><div class=\"box-title\"><span class=\"lang-fa\">بالینی</span><span class=\"lang-en\">Clinical</span></div><span class=\"lang-fa\">در میاستنی گراویس آنتی‌بادی علیه گیرندهٔ استیل‌کولین اتصال عصبی–عضلانی ساخته می‌شود و ضعف عضلانی خستگی‌پذیر پدید می‌آید؛ نمونه‌ای بالینی از آن‌که اختلال یک مرحلهٔ سیناپس شیمیایی چه تابلوی مشخصی می‌سازد.</span><span class=\"lang-en\">In myasthenia gravis, antibodies are made against the acetylcholine receptor of the neuromuscular junction, producing fatigable muscle weakness — a clinical example of the distinctive picture produced by disorder of one step of the chemical synapse.</span></div><div class=\"note-box\"><div class=\"lang-fa\"><strong>عرض شکاف سیناپسی:</strong> عرض فاصله در سیناپس الکتریکی (اتصال شکافی) حدود <b>۲ تا ۴ نانومتر</b> (۲۰–۴۰ آنگستروم) است؛ در مقایسه با شکاف سیناپس شیمیایی که حدود <b>۲۰ تا ۳۰ نانومتر</b> عرض دارد.</div><div class=\"lang-en\"><strong>Cleft width:</strong> Electrical synapse gap junctions span ~<b>2–4 nm</b> (20–40 Å) vs ~<b>20–30 nm</b> in chemical synapses.</div></div>"
