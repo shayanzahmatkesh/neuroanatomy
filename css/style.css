@@ -3297,3 +3297,40 @@ html[data-theme="dark"] .atlas-table tbody tr:nth-child(even) td { background:rg
 .pdf-dl-btn.is-anki:hover { background: #ede9fe; }
 [data-theme="dark"] .pdf-dl-btn.is-anki { background: rgba(124,58,237,0.22); color: #ede9fe; }
 @media (max-width: 960px) { .portal-pdf-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ===== Anki Flashcard Guide Card ===== */
+.anki-guide-card {
+  margin-top: 0.78rem;
+  padding: 0.88rem 1.05rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  border: 1px solid #c4b5fd;
+  border-inline-start: 4px solid #6d28d9;
+  box-shadow: var(--shadow-xs);
+}
+[data-theme="dark"] .anki-guide-card {
+  background: rgba(76, 29, 149, 0.20);
+  border-color: rgba(167, 139, 250, 0.35);
+}
+.anki-guide-head { display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.55rem; }
+.anki-guide-ico {
+  width: 34px; height: 34px; border-radius: 10px;
+  background: #ede9fe; color: #5b21b6; display: grid; place-items: center; font-size: 1.1rem; flex-shrink: 0;
+}
+.anki-guide-head strong { display: block; font-size: 0.86rem; font-weight: 800; color: var(--text-primary); }
+.anki-guide-sub { display: block; font-size: 0.74rem; color: var(--text-muted); margin-top: 0.1rem; }
+.anki-steps { margin: 0.35rem 0 0.68rem; padding-inline-start: 1.25rem; font-size: 0.8rem; line-height: 1.75; color: var(--text-secondary); }
+.anki-steps code { background: #f5f3ff; color: #5b21b6; padding: 0.08rem 0.35rem; border-radius: 5px; font-family: var(--font-mono); font-size: 0.76rem; direction: ltr; unicode-bidi: isolate; }
+.anki-dl-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+.anki-chip {
+  display: flex; align-items: center; justify-content: center; gap: 0.3rem;
+  padding: 0.48rem 0.6rem; border-radius: var(--radius-sm);
+  background: #f5f3ff; border: 1px solid #ddd6fe; color: #4c1d95;
+  text-decoration: none; font-size: 0.75rem; font-weight: 700; text-align: center;
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+.anki-chip:hover { background: #ede9fe; transform: translateY(-1px); }
+[data-theme="dark"] .anki-chip { background: rgba(124,58,237,0.22); border-color: rgba(167,139,250,0.35); color: #ede9fe; }
+mjx-container { direction: ltr !important; unicode-bidi: isolate; display: inline-block; vertical-align: middle; }
+@media (max-width: 900px) { .anki-dl-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .anki-dl-row { grid-template-columns: 1fr; } }

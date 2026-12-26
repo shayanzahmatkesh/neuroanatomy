@@ -13,7 +13,12 @@
 - **خلاصهٔ شب‌امتحانی** هر مبحث، **مایندمپ تعاملی** (`mindmap.html`) و ویدیوهای آموزشی
 
 ## فایل‌های قابل دانلود (`exports/`)
-- `exports/neuroanatomy_complete_guide_fa.pdf` — جزوه کامل + بانک سؤالات و پاسخنامه (۲۰۴ صفحه، ~۴۹ مگابایت؛ فهرست کلیک‌پذیر، بوکمارک، QR کد، هدر وزیرمتن و شماره‌صفحهٔ نهنگ بنفش)
-- `exports/neuroanatomy_handout_fa.pdf` — جزوه بدون سؤالات (۱۳۵ صفحه، ~۴۴ مگابایت)
-- `exports/neuroanatomy_questions_fa.pdf` — بانک سؤالات + پاسخنامه تشریحی (۷۸ صفحه، ~۶ مگابایت)
+- `exports/neuroanatomy_complete_guide_fa.pdf` — جزوه کامل + بانک سؤالات و پاسخنامه (۲۴۲ صفحه، ~۵۳ مگابایت؛ فهرست کلیک‌پذیر، بوکمارک، QR کد، هدر وزیرمتن و شماره‌صفحهٔ نهنگ بنفش)
+- `exports/neuroanatomy_handout_fa.pdf` — جزوه بدون سؤالات (۱۵۸ صفحه، ~۴۷ مگابایت)
+- `exports/neuroanatomy_questions_fa.pdf` — بانک سؤالات + پاسخنامه تشریحی (۹۳ صفحه، ~۷ مگابایت)
 - `exports/neuroanatomy_flashcards.apkg` — بستهٔ فلش‌کارت **Anki** شامل **۴۹۵ کارت** (۴۴۸ سؤال چهارگزینه‌ای + ۴۷ کارت خلاصهٔ شب‌امتحانی، ~۱.۱ مگابایت)
+
+## راهنمای باز کردن فلش‌کارت Anki
+1. فایل `exports/neuroanatomy_flashcards.apkg` را دانلود کنید.
+2. برنامهٔ Anki را نصب کنید: [Desktop](https://apps.ankiweb.net/) • [Android (AnkiDroid)](https://play.google.com/store/apps/details?id=com.ichi2.anki) • [iOS (AnkiMobile)](https://apps.apple.com/app/ankimobile-flashcards/id373493387) • [AnkiWeb](https://ankiweb.net/)
+3. فایل `.apkg` را باز (Import) کنید تا هر ۹ فصل و ۴۹۵ کارت به‌صورت خودکار اضافه شوند.
