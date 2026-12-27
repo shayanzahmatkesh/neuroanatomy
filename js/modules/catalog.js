@@ -57,7 +57,7 @@ window.PORTAL_MODULES = {
  "mod4": {
   "id": "mod4",
   "order": 4,
-  "icon": "🫧",
+  "icon": "🧩",
   "titleFa": "بصل‌النخاع و پل",
   "titleEn": "Medulla Oblongata and Pons",
   "descFa": "سطوح و چهار برش بصل‌النخاع، هسته‌ها و راه‌های آن، ساختار پل مغزی و هسته‌های آن، تشکیلات مشبک و بطن چهارم",

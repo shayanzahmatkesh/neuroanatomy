@@ -266,22 +266,20 @@
      Exported standalone files already contain window.PORTAL_MODULES, so the
      adapter is a no-op there.
      ========================================================================== */
-  const NA_SVG_ICONS = {
-    mod1: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8 7.5 15.5 16M6 8.5v4M18 15.5v-4"/></svg>',
-    mod2: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M8 6h8M8 10h8M8 14h8M8 18h8"/><path d="M5 21c2-3 4-4 7-4s5 1 7 4"/></svg>',
-    mod3: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21V7M12 21V4M17 21V7"/><path d="m4.5 9.5 2.5-3 2.5 3M9.5 6.5 12 3.5l2.5 3M14.5 9.5l2.5-3 2.5 3"/></svg>',
-    mod4: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v7a3 3 0 0 0 6 0V3"/><path d="M7 21c1.5-3.5 3-5 5-5s3.5 1.5 5 5"/><path d="M5 13h4M15 13h4"/></svg>',
-    mod5: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a4 4 0 0 1 8 0 4 4 0 0 1 8 0c0 5-4 8-8 8S4 14 4 9Z"/><path d="M4 12h16M8 9v6M12 8v8M16 9v6"/></svg>',
-    mod6: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5L5 19M12 3v18M3 12h18"/><circle cx="12" cy="12" r="2.2"/></svg>',
-    mod7: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 8V4M9 5.5 12 8l3-2.5M8.5 14 5 19M15.5 14 19 19"/></svg>',
-    mod8: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4a3 3 0 0 0-3 3 3.5 3.5 0 0 0-1 6.7V15a3 3 0 0 0 3 3c1 0 1-1 1-2V6c0-1 0-2 0-2Z"/><path d="M15 4a3 3 0 0 1 3 3 3.5 3.5 0 0 1 1 6.7V15a3 3 0 0 1-3 3c-1 0-1-1-1-2V6c0-1 0-2 0-2Z"/><path d="M12 18v3"/></svg>',
-    mod9: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a8 8 0 0 1 16 0M4 16a8 8 0 0 0 16 0"/><path d="M7 12h10M12 8v8"/></svg>'
+  const NA_EMOJI_ICONS = {
+    mod1: '🧬',
+    mod2: '🔬',
+    mod3: '🦴',
+    mod4: '🧩',
+    mod5: '🎯',
+    mod6: '⚡',
+    mod7: '💎',
+    mod8: '🧠',
+    mod9: '🌉'
   };
 
   function naIconMarkup(modId, fallback) {
-    const svg = NA_SVG_ICONS[modId];
-    if (svg) return `<span class="neuro-svg-icon" aria-hidden="true">${svg}</span>`;
-    return fallback || '';
+    return NA_EMOJI_ICONS[modId] || fallback || '🧠';
   }
 
   function extractTableRows(tableEl) {
@@ -1408,6 +1406,10 @@
           <button type="button" class="pmod-btn" data-open-mod="${id}" data-open-target="ne-quiz-section">
             <span class="lang-fa">📝 آزمون (${qCount})</span>
             <span class="lang-en">📝 Quiz (${qCount})</span>
+          </button>
+          <button type="button" class="pmod-btn fc-launch-btn" data-open-fc="${id}" title="مرور فلش‌کارت‌های این مبحث">
+            <span class="lang-fa">🃏 فلش‌کارت</span>
+            <span class="lang-en">🃏 Flashcards</span>
           </button>
           <a href="mindmap.html?mod=${id}" target="_blank" rel="noopener" class="pmod-btn mindmap-btn" title="باز کردن مایندمپ مبحث در تب جدید">
             <span class="lang-fa">🧠 مایندمپ</span>
