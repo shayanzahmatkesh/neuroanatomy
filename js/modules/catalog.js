@@ -32,7 +32,7 @@ window.PORTAL_MODULES = {
   "summaryTitleEn": "High-Yield Summary — Neural Histology and the Synapse",
   "sectionCount": 10,
   "quizCount": 50,
-  "figureCount": 49,
+  "figureCount": 48,
   "category": "spinal",
   "loaded": false,
   "dataFile": "js/modules/mod02.js"
@@ -117,7 +117,7 @@ window.PORTAL_MODULES = {
   "summaryTitleEn": "High-Yield Summary: Diencephalon",
   "sectionCount": 11,
   "quizCount": 50,
-  "figureCount": 52,
+  "figureCount": 51,
   "category": "forebrain",
   "loaded": false,
   "dataFile": "js/modules/mod07.js"
