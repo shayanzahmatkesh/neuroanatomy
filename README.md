@@ -1,24 +1,57 @@
-# پورتال جامع علوم تشریح اعصاب
+# Neuroanatomy
 
-جزوهٔ تعاملی دوزبانهٔ (فارسی/انگلیسی) علوم تشریح اعصاب — گروه علوم تشریح، دانشکدهٔ پزشکی، دانشگاه علوم پزشکی سمنان.
+A bilingual (Persian/English) study portal for neuroanatomy — anatomy, histology, and embryology of the nervous system — based on the lectures of **Dr. Behpour Yousefi**, Department of Anatomical Sciences, School of Medicine, Semnan University of Medical Sciences (SEMUMS).
 
-- **وب‌سایت:** [shayanzahmatkesh.github.io/neuroanatomy](https://shayanzahmatkesh.github.io/neuroanatomy/)
-- **مدرس:** دکتر بهپور یوسفی (Dr. Behpour Yousefi)
-- **نویسندگان:** شایان زحمت‌کش، امیرعلی عرب احمدی، اوستا نامور، امیرعباس سهیلی، رسول حمایتی، مهسا امینی، زهرا کمیزی
-- **کانال تلگرام:** [@semums_med59jozve](https://t.me/semums_med59jozve)
+**Live site:** https://shayanzahmatkesh.github.io/neuroanatomy/
 
-## محتوا
-- **۹ مبحث، ۹۶ بخش آموزشی، ۴۵۱ تصویر و دیاگرام تشریحی یکتا و پالایش‌شده با عنوان و کپشن دوزبانه**
-- **۴۴۸ سؤال تعاملی** (۲۷۳ علوم پایه + ۱۷۵ تألیفی) با پاسخنامهٔ تشریحی دوزبانه
-- **خلاصهٔ شب‌امتحانی** هر مبحث، **مایندمپ تعاملی** (`mindmap.html`) و ویدیوهای آموزشی
+## Contents
 
-## فایل‌های قابل دانلود (`exports/`)
-- `exports/neuroanatomy_complete_guide_fa.pdf` — جزوه کامل + بانک سؤالات و پاسخنامه (۱۸۵ صفحه، ~۵۲ مگابایت؛ فهرست تک‌صفحه‌ای کلیک‌پذیر، ارجاع‌های `(شکل ...)` کلیک‌پذیر و پالایش‌شده بدون خط زیر، ۴۵۱ تصویر پالایش‌شده بدون تکرار، اصطلاحات انگلیسی پرانتزدار، QR کد، هدر وزیرمتن، شماره‌صفحهٔ نهنگ بنفش و جداول مرور سریع اعصاب کرانیال و سندرم‌های عروقی)
-- `exports/neuroanatomy_handout_fa.pdf` — جزوه بدون سؤالات (۱۴۹ صفحه، ~۴۹ مگابایت)
-- `exports/neuroanatomy_questions_fa.pdf` — بانک سؤالات + پاسخنامه تشریحی (۴۲ صفحه، ~۵ مگابایت)
+Nine modules, from development to the cerebral commissures:
 
-## فلش‌کارت بومی تعاملی (بدون نیاز به نرم‌افزار جانبی)
-وبسایت شامل استودیوی **فلش‌کارت بومی با الگوریتم تکرار فاصله‌دار (SM-2)** و **۴۹۵ کارت دوزبانه** (۴۴۸ سؤال چهارگزینه‌ای + ۴۷ کارت خلاصهٔ شب‌امتحانی) است:
-- از دکمهٔ «🃏 فلش‌کارت تعاملی» در بالای صفحه (یا دکمهٔ فلش‌کارت روی هر مبحث) مستقیماً داخل مرورگر باز می‌شود.
-- پیشرفت مرور، سطح تسلط و کارت‌های نشان‌شده به‌صورت خودکار در `localStorage` مرورگر ذخیره می‌شوند.
-- میانبرهای صفحه‌کلید: `Space` (برگرداندن کارت)، `1–4` (امتیازدهی دوباره/سخت/خوب/آسان)، `← / →` (کارت بعدی/قبلی)، `S` (نشان‌گذاری) و `Esc` (بستن).
+1. Introduction and development of the nervous system
+2. Histology and the synapse
+3. Spinal cord and its tracts
+4. Medulla and pons
+5. Cerebellum
+6. Midbrain
+7. Diencephalon
+8. Telencephalon
+9. Cerebral commissures — corpus callosum, anterior and posterior commissures, fornix
+
+| | |
+| --- | --- |
+| Sections | 96 |
+| Figures | 451 unique, cleaned-up diagrams with bilingual titles and captions |
+| Questions | 448 with descriptive answer keys (273 basic-science, 175 authored) |
+| Flashcards | 495 cards (questions + exam-eve summaries) with SM-2 scheduling |
+| Extras | Interactive mindmap, lecture videos, quick-review tables for cranial nerves and vascular syndromes |
+
+Flashcard progress is stored in your browser, and the keyboard does most of the work: `Space` flips a card, `1–4` grades it, arrow keys move between cards, `S` bookmarks, `Esc` closes.
+
+## Print editions
+
+In `exports/`:
+
+- `neuroanatomy_complete_guide_fa.pdf` — complete guide with question bank (185 pp.)
+- `neuroanatomy_handout_fa.pdf` — lessons only (149 pp.)
+- `neuroanatomy_questions_fa.pdf` — questions and answer keys (42 pp.)
+
+Figure references in the PDFs are clickable, so `(Figure …)` takes you straight to the diagram.
+
+## Running it locally
+
+```bash
+git clone https://github.com/shayanzahmatkesh/neuroanatomy.git
+cd neuroanatomy
+python -m http.server 8000
+```
+
+Open `http://localhost:8000`. No build step, no backend.
+
+## Credits
+
+- **Instructor:** Dr. Behpour Yousefi
+- **Authors:** Shayan Zahmatkesh, Amirali Arab Ahmadi, Avesta Namvar, AmirAbbas Soheili, Rasoul Hemayati, Mahsa Amini, Zahra Kamizi
+- **Course notes channel:** [@semums_med59jozve](https://t.me/semums_med59jozve)
+
+For educational use. Please credit the authors and instructor if you reuse any part of it.
