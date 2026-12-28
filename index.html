@@ -68,9 +68,9 @@
         <button id="tocToggleBtn" class="icon-btn module-only-ctrl" type="button" title="فهرست مطالب / Table of Contents">
           <span aria-hidden="true" style="font-size:1.15rem;line-height:1">☰</span>
         </button>
-        <button id="goHomeBtn" class="portal-home-btn module-only-ctrl" type="button" title="بازگشت به صفحه اصلی / Back to Home">
+        <button id="goHomeBtn" class="portal-home-btn module-only-ctrl" type="button" title="بازگشت به صفحهٔ اصلی / Back to Home">
           <span>🏠</span>
-          <span class="btn-label lang-fa">صفحه اصلی</span>
+          <span class="btn-label lang-fa">صفحهٔ اصلی</span>
           <span class="btn-label lang-en">Home</span>
         </button>
         <a id="brandHomeLink" href="#home" class="brand-identity">
@@ -108,6 +108,12 @@
           <button type="button" class="seg-btn active" data-theme-switch="light" title="روشن / Light">☀</button>
           <button type="button" class="seg-btn" data-theme-switch="auto" title="خودکار / Auto">Auto</button>
           <button type="button" class="seg-btn" data-theme-switch="dark" title="تیره / Dark">☾</button>
+        </div>
+
+        <div class="font-size-control" role="group" aria-label="اندازهٔ قلم / Font size">
+          <button type="button" class="font-size-btn" data-font-act="dec" title="کوچک‌تر کردن قلم / Decrease font size" aria-label="کوچک‌تر کردن قلم / Decrease font size">A−</button>
+          <button type="button" class="font-size-btn font-scale-reset" data-font-act="reset" title="بازنشانی اندازهٔ قلم / Reset font size" aria-label="بازنشانی اندازهٔ قلم / Reset font size"><span class="font-scale-value" dir="ltr">100%</span></button>
+          <button type="button" class="font-size-btn" data-font-act="inc" title="بزرگ‌تر کردن قلم / Increase font size" aria-label="بزرگ‌تر کردن قلم / Increase font size">A+</button>
         </div>
 
         <button id="snowToggleBtn" class="action-pill-btn snow-toggle-btn active" type="button" aria-pressed="true" title="برف / Snow">
@@ -176,7 +182,7 @@
       <div class="portal-eyebrow-row">
         <span class="portal-eyebrow">
           <img src="assets/semums-logo.png" alt="آرم دانشگاه علوم پزشکی سمنان" style="width:28px;height:28px;object-fit:contain;vertical-align:middle">
-          <span class="lang-fa">دانشگاه علوم پزشکی سمنان • دانشکده پزشکی • گروه علوم تشریح</span>
+          <span class="lang-fa">دانشگاه علوم پزشکی سمنان • دانشکدهٔ پزشکی • گروه علوم تشریح</span>
           <span class="lang-en">Semnan University of Medical Sciences • School of Medicine • Department of Anatomy</span>
         </span>
       </div>
@@ -204,6 +210,24 @@
         </a>
       </div>
 
+      <!-- FONT SIZE CONTROL (first page) -->
+      <div class="font-size-bar" role="group" aria-label="اندازهٔ قلم متن درس / Lesson font size">
+        <span class="font-size-bar-label">
+          <span aria-hidden="true">🔠</span>
+          <span class="lang-fa">اندازهٔ قلم متن درس</span>
+          <span class="lang-en">Lesson font size</span>
+        </span>
+        <div class="font-size-control is-large">
+          <button type="button" class="font-size-btn" data-font-act="dec" title="کوچک‌تر کردن قلم / Decrease font size" aria-label="کوچک‌تر کردن قلم / Decrease font size">A−</button>
+          <button type="button" class="font-size-btn font-scale-reset" data-font-act="reset" title="بازنشانی اندازهٔ قلم / Reset font size" aria-label="بازنشانی اندازهٔ قلم / Reset font size"><span class="font-scale-value" dir="ltr">100%</span></button>
+          <button type="button" class="font-size-btn" data-font-act="inc" title="بزرگ‌تر کردن قلم / Increase font size" aria-label="بزرگ‌تر کردن قلم / Increase font size">A+</button>
+        </div>
+        <span class="font-size-bar-hint">
+          <span class="lang-fa">انتخاب شما در همین مرورگر ذخیره می‌شود.</span>
+          <span class="lang-en">Your choice is saved in this browser.</span>
+        </span>
+      </div>
+
       <!-- PDF DOWNLOADS BAR -->
       <div class="portal-pdf-bar" aria-label="دانلود نسخه‌های PDF و فلش‌کارت تعاملی">
         <div class="portal-pdf-head">
@@ -211,7 +235,7 @@
           <div>
             <strong class="lang-fa">دانلود نسخه‌های PDF جزوه، بانک سؤالات و مرور فلش‌کارت تعاملی</strong>
             <strong class="lang-en">Download PDF Handouts, Question Bank &amp; Native Flashcards</strong>
-            <span class="portal-pdf-sub lang-fa">نسخهٔ چاپی و آفلاین مطابق وبسایت • با فهرست کلیک‌پذیر، QR کد، کادرهای رفرنس، فونت وزیرمتن و شماره‌صفحهٔ نهنگ بنفش</span>
+            <span class="portal-pdf-sub lang-fa">نسخهٔ چاپی و آفلاین مطابق وب‌سایت • با فهرست کلیک‌پذیر، QR کد، کادرهای رفرنس، فونت وزیرمتن و شماره‌صفحهٔ نهنگ بنفش</span>
             <span class="portal-pdf-sub lang-en">Print-ready offline editions with clickable TOC, QR code, Vazirmatn header &amp; built-in spaced-repetition flashcards</span>
           </div>
         </div>
@@ -299,6 +323,21 @@
         <h1 id="heroTitle" class="hero-title"></h1>
         <p id="heroLead" class="hero-lead"></p>
 
+        <div class="module-print-toolbar" role="toolbar" aria-label="چاپ جداگانهٔ هر بخش / Print each part separately">
+          <span class="module-print-label"><span aria-hidden="true">🖨</span> <span class="lang-fa">چاپ جداگانه:</span><span class="lang-en">Print separately:</span></span>
+          <button type="button" class="print-part-btn" data-print-part="module" title="چاپ این مبحث / Print this module"><span class="lang-fa">چاپ این مبحث</span><span class="lang-en">Print this module</span></button>
+          <button type="button" class="print-part-btn" data-print-part="summary" title="چاپ خلاصهٔ شب‌امتحانی / Print the summary"><span class="lang-fa">چاپ خلاصه</span><span class="lang-en">Print summary</span></button>
+          <button type="button" class="print-part-btn" data-print-part="quiz" title="چاپ سؤالات این مبحث / Print this module's questions"><span class="lang-fa">چاپ سؤالات</span><span class="lang-en">Print questions</span></button>
+          <span class="module-print-font">
+            <span class="lang-fa">اندازهٔ قلم</span><span class="lang-en">Font size</span>
+            <span class="font-size-control">
+              <button type="button" class="font-size-btn" data-font-act="dec" title="کوچک‌تر کردن قلم / Decrease font size" aria-label="کوچک‌تر کردن قلم / Decrease font size">A−</button>
+              <button type="button" class="font-size-btn font-scale-reset" data-font-act="reset" title="بازنشانی اندازهٔ قلم / Reset font size" aria-label="بازنشانی اندازهٔ قلم / Reset font size"><span class="font-scale-value" dir="ltr">100%</span></button>
+              <button type="button" class="font-size-btn" data-font-act="inc" title="بزرگ‌تر کردن قلم / Increase font size" aria-label="بزرگ‌تر کردن قلم / Increase font size">A+</button>
+            </span>
+          </span>
+        </div>
+
         <nav class="quick-nav-grid" aria-label="دسترسی سریع بخش‌های جزوه">
           <a id="qnavStartGuide" href="#atlasContent" class="quick-nav-card">
             <div class="qnav-top">
@@ -380,6 +419,11 @@
             <h2 id="summaryTitleFa" class="special-title-fa lang-fa"></h2>
             <p id="summaryTitleEn" class="special-title-en lang-en"></p>
           </div>
+          <button type="button" class="action-pill-btn print-part-btn" data-print-part="summary" title="چاپ خلاصهٔ شب‌امتحانی / Print the summary">
+            <span aria-hidden="true">🖨</span>
+            <span class="lang-fa">چاپ خلاصه</span>
+            <span class="lang-en">Print summary</span>
+          </button>
           <a href="#ne-quiz-section" class="action-pill-btn">
             <span>📝</span>
             <span class="lang-fa">رفتن به آزمون</span>
@@ -398,6 +442,13 @@
             <p class="special-title-en lang-en">Topic Question Bank &amp; Interactive Quiz</p>
           </div>
           <div class="quiz-header-actions">
+            <button type="button" class="quiz-reset-btn print-part-btn" data-print-part="quiz" title="چاپ سؤالات این مبحث / Print this module's questions">
+              <span aria-hidden="true">🖨</span>
+              <span class="quiz-reset-label">
+                <span class="lang-fa">چاپ سؤالات</span>
+                <span class="lang-en">Print questions</span>
+              </span>
+            </button>
             <button id="quizStudyModeBtn" type="button" class="quiz-study-btn" aria-pressed="false" title="نمایش همهٔ پاسخنامه تشریحی / Show All Answer Keys">
               <span aria-hidden="true">📖</span>
               <span class="quiz-reset-label">

@@ -24,7 +24,7 @@ Nine modules, from development to the cerebral commissures:
 | Figures | 451 unique, cleaned-up diagrams with bilingual titles and captions |
 | Questions | 448 with descriptive answer keys (273 basic-science, 175 authored) |
 | Flashcards | 495 cards (questions + exam-eve summaries) with SM-2 scheduling |
-| Extras | Interactive mindmap, lecture videos, quick-review tables for cranial nerves and vascular syndromes |
+| Extras | Interactive mindmap (crisp vector-style zoom), lecture videos, quick-review tables for cranial nerves and vascular syndromes, adjustable font size, per-module/section printing |
 
 Flashcard progress is stored in your browser, and the keyboard does most of the work: `Space` flips a card, `1–4` grades it, arrow keys move between cards, `S` bookmarks, `Esc` closes.
 
@@ -36,7 +36,7 @@ In `exports/`:
 - `neuroanatomy_handout_fa.pdf` — lessons only (149 pp.)
 - `neuroanatomy_questions_fa.pdf` — questions and answer keys (42 pp.)
 
-Figure references in the PDFs are clickable, so `(Figure …)` takes you straight to the diagram.
+Figure references in the PDFs are clickable, so `(Figure …)` takes you straight to the diagram. On the website, every figure is referenced from the lesson text as `(شکل N)` / `(Figure N)`, and each module, section, summary, and question set can be printed separately from its print button.
 
 ## Running it locally
 

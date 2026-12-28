@@ -2467,7 +2467,7 @@ body.on-home main {
   .gallery-stage { min-height: 150px; aspect-ratio: auto !important; padding: 0.55rem !important; }
   .gallery-media { min-width: 0; width: 100%; height: auto !important; }
   .med-list li, .med-olist li, .sub-item { min-width: 0; overflow-wrap: anywhere; }
-  .paren-lock, .ltr-inline { white-space: normal; overflow-wrap: anywhere; }
+  .ltr-inline.ltr-flow { white-space: normal; overflow-wrap: anywhere; }
   .mt-formula, .auto-math { max-width: 100%; overflow-x: auto; vertical-align: middle; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -3536,4 +3536,210 @@ mjx-container { direction: ltr !important; unicode-bidi: isolate; display: inlin
   .fc-grade-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fc-modal { padding: 0.4rem; }
   .fc-shell { max-height: 96vh; border-radius: 14px; }
+}
+
+
+/* ==========================================================================
+   Worker B: adjustable lesson font size, per-part printing, bidi hardening
+   (appended last so it wins over the mobile rem rules above)
+   ========================================================================== */
+:root {
+  --font-scale: 1;
+  --lesson-font-size: 17px;
+}
+@media (max-width: 768px) {
+  :root { --lesson-font-size: 17.5px; }
+}
+
+/* Lesson text: 17px desktop / 17.5px mobile at 100%, scaled 85%–140%.
+   (Before: mobile html 14px x .blk-paragraph 0.94rem = ~13.2px.) */
+.blk-paragraph, .blk-list, .med-list, .med-olist, .blk-callout-body,
+.callout, .blk-callout, .note-box, .clinical-box, .reference-box,
+.olumpaye-box, .exam-tip-box, .warning-box, .summary-bullets,
+.quiz-q-fa {
+  font-size: calc(var(--lesson-font-size) * var(--font-scale));
+  line-height: 1.9;
+}
+html[data-lang-mode="en"] .quiz-q-en {
+  font-size: calc(var(--lesson-font-size) * var(--font-scale));
+}
+.quiz-q-en, .quiz-opt-fa, .quiz-exp-fa, .fc-rationale, .fc-sum-list, .fc-opt-btn {
+  font-size: calc(var(--lesson-font-size) * var(--font-scale) * 0.94);
+}
+.blk-heading, .spread-subheading .sub-fa, .summary-card-title, .fc-stem {
+  font-size: calc(var(--lesson-font-size) * var(--font-scale) * 1.06);
+}
+.blk-callout-title, .hero-lead {
+  font-size: calc(var(--lesson-font-size) * var(--font-scale) * 0.95);
+}
+.atlas-table, .med-table {
+  font-size: calc(var(--lesson-font-size) * var(--font-scale) * 0.88);
+}
+.gallery-cap-text, .gallery-footer {
+  font-size: calc(var(--lesson-font-size) * var(--font-scale) * 0.85);
+}
+
+/* ---- Font-size controls (header + homepage hero + module toolbar) ---- */
+.font-size-control {
+  display: inline-flex; align-items: center; gap: 2px; flex-shrink: 0;
+  padding: 2px; border: 1px solid var(--border-subtle);
+  border-radius: 9px; background: var(--surface-subtle);
+}
+.font-size-btn {
+  min-width: 30px; height: 26px; padding: 0 0.35rem;
+  border: none; border-radius: 7px; background: transparent;
+  color: var(--text-primary); font-family: var(--font-en);
+  font-size: 0.78rem; font-weight: 800; line-height: 1; cursor: pointer;
+  direction: ltr; unicode-bidi: isolate;
+}
+.font-size-btn:hover { background: var(--surface-card); }
+.font-size-btn:disabled { opacity: 0.35; cursor: default; }
+.font-scale-reset { min-width: 46px; font-size: 0.72rem; }
+.font-size-control.is-large .font-size-btn { min-width: 42px; height: 34px; font-size: 0.95rem; }
+.font-size-control.is-large .font-scale-reset { min-width: 58px; font-size: 0.82rem; }
+.font-size-bar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 0.55rem 0.85rem;
+  margin: 0 0 1rem; padding: 0.65rem 0.9rem;
+  border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+  background: var(--surface-card);
+}
+.font-size-bar-label { font-weight: 800; font-size: 0.9rem; }
+.font-size-bar-hint { color: var(--text-muted); font-size: 0.78rem; }
+@media (max-width: 720px) {
+  /* Header stays one row on phones; the hero/module controls remain. */
+  .atlas-header .font-size-control { display: none; }
+}
+
+/* ---- Per-part print buttons ---- */
+.module-print-toolbar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem;
+  margin: 0.4rem 0 1rem; padding: 0.55rem 0.75rem;
+  border: 1px dashed var(--border-strong); border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+}
+.module-print-label { font-weight: 800; font-size: 0.85rem; }
+.module-print-font {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  margin-inline-start: auto; font-size: 0.82rem; font-weight: 700;
+}
+.print-part-btn {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 0.38rem 0.75rem; border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill); background: var(--surface-card);
+  color: var(--accent-primary); font-family: inherit;
+  font-size: 0.82rem; font-weight: 800; cursor: pointer;
+}
+.print-part-btn:hover { background: var(--accent-primary-soft); }
+.chapter-print-btn { flex-shrink: 0; margin-top: 0.15rem; }
+@media (max-width: 640px) {
+  .chapter-print-btn .lang-fa, .chapter-print-btn .lang-en { display: none !important; }
+  .module-print-font { margin-inline-start: 0; }
+}
+
+/* ---- Bidi / parenthesis hardening (FA + EN mixing) ---- */
+bdi[dir="ltr"] {
+  display: inline-block; direction: ltr; unicode-bidi: isolate;
+  white-space: nowrap; vertical-align: baseline;
+}
+bdi[dir="rtl"] {
+  display: inline-block; direction: rtl; unicode-bidi: isolate;
+  white-space: nowrap; vertical-align: baseline;
+}
+.ltr-inline {
+  display: inline-block; direction: ltr; unicode-bidi: isolate;
+  white-space: nowrap; vertical-align: baseline;
+}
+.ltr-inline.ltr-flow { display: inline; white-space: normal; overflow-wrap: anywhere; }
+.paren-lock { white-space: nowrap; unicode-bidi: isolate; }
+.lang-fa, .lang-en { unicode-bidi: isolate; }
+.fc-stem, .fc-rationale, .fc-ans-txt, .fc-sum-list, .fc-opt-btn,
+.yt-title, .yt-desc, .summary-bullets, .quiz-opt-body {
+  unicode-bidi: isolate;
+}
+
+/* ---- Per-part printing ---- */
+#printArea { display: none !important; }
+@media print {
+  @page { margin: 14mm 12mm; }
+  body { background: #fff !important; color: #111 !important; }
+  .atlas-header, .atlas-sidebar, .sidebar-backdrop, .snow-canvas,
+  .reading-progress-track, #moduleLoadingOverlay, #imageLightbox,
+  .toast-container, .fc-modal, .atlas-footer, .quick-nav-grid,
+  .module-print-toolbar, .font-size-bar, .print-part-btn,
+  .quiz-filters, .quiz-dashboard, .quiz-header-actions,
+  .gallery-nav-btn, .gallery-mobile-nav, .gallery-thumbs,
+  .gallery-zoom-btn, .yt-library-tools, #ne-videos-section,
+  .spread-add-bar, .block-controls, .chapter-controls, .spread-controls,
+  .return-quiz-fab, .empty-hint { display: none !important; }
+
+  /* Clone-based per-part print: only #printArea reaches paper. */
+  body.printing-part > *:not(#printArea) { display: none !important; }
+  body.printing-part #printArea { display: block !important; }
+  #printArea, #printArea * {
+    color: #111 !important; background: transparent !important;
+    box-shadow: none !important; text-shadow: none !important;
+  }
+  #printArea a { color: #111 !important; text-decoration: none !important; }
+  .print-doc-head {
+    font-size: 10pt; color: #444 !important;
+    border-bottom: 1px solid #999; padding-bottom: 6pt; margin-bottom: 14pt;
+  }
+  #printArea .atlas-hero { padding: 0 !important; margin-bottom: 14pt; }
+  #printArea .atlas-content { display: block; max-width: none; }
+  #printArea .atlas-chapter {
+    border-bottom: 1px solid #ccc; padding-bottom: 12pt; margin-bottom: 14pt;
+  }
+  #printArea .blk-paragraph, #printArea .blk-list, #printArea .med-list,
+  #printArea .med-olist, #printArea .blk-callout-body, #printArea .callout,
+  #printArea .blk-callout, #printArea .note-box, #printArea .clinical-box,
+  #printArea .reference-box, #printArea .summary-bullets,
+  #printArea .quiz-q-fa {
+    font-size: calc(11.5pt * var(--font-scale)); line-height: 1.85;
+  }
+  #printArea .atlas-table, #printArea .med-table {
+    font-size: calc(10pt * var(--font-scale)); min-width: 0; width: 100%;
+  }
+  #printArea .atlas-table-wrap, #printArea .table-wrap, #printArea .table-scroll {
+    overflow: visible !important;
+  }
+  #printArea .atlas-table-wrap::before { content: none !important; }
+  #printArea .atlas-table th, #printArea .atlas-table td {
+    border: 1px solid #bbb !important;
+  }
+  #printArea .summary-grid { display: block; }
+  #printArea .summary-card-box, #printArea .quiz-card-item,
+  #printArea .blk-callout, #printArea .callout, #printArea .note-box,
+  #printArea .clinical-box, #printArea .reference-box {
+    border: 1px solid #bbb !important; break-inside: avoid;
+    margin-bottom: 10pt;
+  }
+  #printArea .topic-figure, #printArea .figure-gallery-box, #printArea figure {
+    break-inside: avoid; margin: 10pt auto;
+  }
+  #printArea img { max-width: 100% !important; height: auto !important; }
+  #printArea .gallery-stage { min-height: 0 !important; aspect-ratio: auto !important; }
+  #printArea .gallery-media { height: auto !important; }
+  #printArea .gallery-cap-text, #printArea .gallery-footer {
+    font-size: calc(10pt * var(--font-scale)); line-height: 1.7;
+  }
+  #printArea h1, #printArea h2, #printArea h3 { break-after: avoid; }
+  #printArea tr { break-inside: avoid; }
+  #printArea thead { display: table-header-group; }
+  #printArea .chapter-index-badge {
+    background: #eee !important; color: #111 !important;
+    border: 1px solid #bbb;
+  }
+  #printArea .quiz-opt-btn {
+    border: 1px solid #bbb !important; background: #fff !important;
+    break-inside: avoid;
+  }
+  #printArea .quiz-opt-btn.is-correct {
+    border-color: #047857 !important; font-weight: 800;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  /* Plain Ctrl+P on a module (no part chosen): lesson + summary + quiz,
+     no chrome. */
+  body:not(.on-home) .portal-home-view { display: none !important; }
+  .atlas-shell { display: block !important; }
+  .atlas-main { padding: 0 !important; }
 }
