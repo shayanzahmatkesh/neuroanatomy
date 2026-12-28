@@ -42,7 +42,6 @@
   </script>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#7C3AED">
-<style>.portal-pdf-chapters{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin-top:.6rem}.portal-pdf-chapters-label{font-weight:700;font-size:.9rem}.pdf-ch-link{padding:.32rem .65rem;border:1px solid rgba(124,58,237,.35);border-radius:999px;background:var(--surface-card,#fff);color:var(--accent-primary-hover,#5b21b6);text-decoration:none;font-size:.85rem}.pdf-ch-link:hover{background:#f5f3ff}</style>
 </head>
 <body class="on-home">
 
@@ -69,9 +68,9 @@
         <button id="tocToggleBtn" class="icon-btn module-only-ctrl" type="button" title="فهرست مطالب / Table of Contents">
           <span aria-hidden="true" style="font-size:1.15rem;line-height:1">☰</span>
         </button>
-        <button id="goHomeBtn" class="portal-home-btn module-only-ctrl" type="button" title="بازگشت به صفحهٔ اصلی / Back to Home">
+        <button id="goHomeBtn" class="portal-home-btn module-only-ctrl" type="button" title="بازگشت به صفحه اصلی / Back to Home">
           <span>🏠</span>
-          <span class="btn-label lang-fa">صفحهٔ اصلی</span>
+          <span class="btn-label lang-fa">صفحه اصلی</span>
           <span class="btn-label lang-en">Home</span>
         </button>
         <a id="brandHomeLink" href="#home" class="brand-identity">
@@ -109,12 +108,6 @@
           <button type="button" class="seg-btn active" data-theme-switch="light" title="روشن / Light">☀</button>
           <button type="button" class="seg-btn" data-theme-switch="auto" title="خودکار / Auto">Auto</button>
           <button type="button" class="seg-btn" data-theme-switch="dark" title="تیره / Dark">☾</button>
-        </div>
-
-        <div class="font-size-control" role="group" aria-label="اندازهٔ قلم / Font size">
-          <button type="button" class="font-size-btn" data-font-act="dec" title="کوچک‌تر کردن قلم / Decrease font size" aria-label="کوچک‌تر کردن قلم / Decrease font size">A−</button>
-          <button type="button" class="font-size-btn font-scale-reset" data-font-act="reset" title="بازنشانی اندازهٔ قلم / Reset font size" aria-label="بازنشانی اندازهٔ قلم / Reset font size"><span class="font-scale-value" dir="ltr">100%</span></button>
-          <button type="button" class="font-size-btn" data-font-act="inc" title="بزرگ‌تر کردن قلم / Increase font size" aria-label="بزرگ‌تر کردن قلم / Increase font size">A+</button>
         </div>
 
         <button id="snowToggleBtn" class="action-pill-btn snow-toggle-btn active" type="button" aria-pressed="true" title="برف / Snow">
@@ -183,7 +176,7 @@
       <div class="portal-eyebrow-row">
         <span class="portal-eyebrow">
           <img src="assets/semums-logo.png" alt="آرم دانشگاه علوم پزشکی سمنان" style="width:28px;height:28px;object-fit:contain;vertical-align:middle">
-          <span class="lang-fa">دانشگاه علوم پزشکی سمنان • دانشکدهٔ پزشکی • گروه علوم تشریح</span>
+          <span class="lang-fa">دانشگاه علوم پزشکی سمنان • دانشکده پزشکی • گروه علوم تشریح</span>
           <span class="lang-en">Semnan University of Medical Sciences • School of Medicine • Department of Anatomy</span>
         </span>
       </div>
@@ -211,24 +204,6 @@
         </a>
       </div>
 
-      <!-- FONT SIZE CONTROL (first page) -->
-      <div class="font-size-bar" role="group" aria-label="اندازهٔ قلم متن درس / Lesson font size">
-        <span class="font-size-bar-label">
-          <span aria-hidden="true">🔠</span>
-          <span class="lang-fa">اندازهٔ قلم متن درس</span>
-          <span class="lang-en">Lesson font size</span>
-        </span>
-        <div class="font-size-control is-large">
-          <button type="button" class="font-size-btn" data-font-act="dec" title="کوچک‌تر کردن قلم / Decrease font size" aria-label="کوچک‌تر کردن قلم / Decrease font size">A−</button>
-          <button type="button" class="font-size-btn font-scale-reset" data-font-act="reset" title="بازنشانی اندازهٔ قلم / Reset font size" aria-label="بازنشانی اندازهٔ قلم / Reset font size"><span class="font-scale-value" dir="ltr">100%</span></button>
-          <button type="button" class="font-size-btn" data-font-act="inc" title="بزرگ‌تر کردن قلم / Increase font size" aria-label="بزرگ‌تر کردن قلم / Increase font size">A+</button>
-        </div>
-        <span class="font-size-bar-hint">
-          <span class="lang-fa">انتخاب شما در همین مرورگر ذخیره می‌شود.</span>
-          <span class="lang-en">Your choice is saved in this browser.</span>
-        </span>
-      </div>
-
       <!-- PDF DOWNLOADS BAR -->
       <div class="portal-pdf-bar" aria-label="دانلود نسخه‌های PDF و فلش‌کارت تعاملی">
         <div class="portal-pdf-head">
@@ -236,31 +211,27 @@
           <div>
             <strong class="lang-fa">دانلود نسخه‌های PDF جزوه، بانک سؤالات و مرور فلش‌کارت تعاملی</strong>
             <strong class="lang-en">Download PDF Handouts, Question Bank &amp; Native Flashcards</strong>
-            <span class="portal-pdf-sub lang-fa">نسخهٔ چاپی و آفلاین مطابق وب‌سایت • با فهرست کلیک‌پذیر، QR کد، کادرهای رفرنس، فونت وزیرمتن و شماره‌صفحهٔ نهنگ بنفش</span>
+            <span class="portal-pdf-sub lang-fa">نسخهٔ چاپی و آفلاین مطابق وبسایت • با فهرست کلیک‌پذیر، QR کد، کادرهای رفرنس، فونت وزیرمتن و شماره‌صفحهٔ نهنگ بنفش</span>
             <span class="portal-pdf-sub lang-en">Print-ready offline editions with clickable TOC, QR code, Vazirmatn header &amp; built-in spaced-repetition flashcards</span>
           </div>
         </div>
         <div class="portal-pdf-actions">
           <a href="exports/neuroanatomy_handout_fa.pdf" download class="pdf-dl-btn">
             <span class="pdf-dl-title"><span class="lang-fa">جزوه بدون سؤالات</span><span class="lang-en">Handout Only</span></span>
-            <span class="pdf-dl-meta"><span class="lang-fa">۲۳۶ صفحه • ۴۵ مگابایت</span><span class="lang-en">236 pages • 45 MB</span></span>
+            <span class="pdf-dl-meta"><span class="lang-fa">۱۴۹ صفحه • ۴۹ مگابایت</span><span class="lang-en">149 pages • 49 MB</span></span>
           </a>
           <a href="exports/neuroanatomy_complete_guide_fa.pdf" download class="pdf-dl-btn is-primary">
             <span class="pdf-dl-title"><span class="lang-fa">جزوه کامل + بانک سؤالات</span><span class="lang-en">Complete Guide + Quiz</span></span>
-            <span class="pdf-dl-meta"><span class="lang-fa">۳۲۴ صفحه • ۴۵ مگابایت</span><span class="lang-en">324 pages • 45 MB</span></span>
+            <span class="pdf-dl-meta"><span class="lang-fa">۱۸۵ صفحه • ۵۲ مگابایت</span><span class="lang-en">185 pages • 52 MB</span></span>
           </a>
           <a href="exports/neuroanatomy_questions_fa.pdf" download class="pdf-dl-btn">
             <span class="pdf-dl-title"><span class="lang-fa">فقط بانک سؤالات + پاسخنامه</span><span class="lang-en">Questions &amp; Key</span></span>
-            <span class="pdf-dl-meta"><span class="lang-fa">۹۱ صفحه • ۱ مگابایت</span><span class="lang-en">91 pages • 1 MB</span></span>
+            <span class="pdf-dl-meta"><span class="lang-fa">۴۲ صفحه • ۵ مگابایت</span><span class="lang-en">42 pages • 5 MB</span></span>
           </a>
           <button type="button" id="openFlashcardsBtn" class="pdf-dl-btn is-fc">
             <span class="pdf-dl-title"><span class="lang-fa">🃏 فلش‌کارت تعاملی (بومی)</span><span class="lang-en">🃏 Native Flashcards</span></span>
             <span class="pdf-dl-meta"><span class="lang-fa">۴۹۵ کارت • مرور هوشمند داخل سایت</span><span class="lang-en">495 cards • Built-in SM-2</span></span>
           </button>
-        </div>
-        <div class="portal-pdf-chapters">
-          <span class="portal-pdf-chapters-label"><span class="lang-fa">دانلود جداگانهٔ هر مبحث (PDF):</span><span class="lang-en">Per-module PDFs:</span></span>
-          <a href="exports/chapters/ch01.pdf" download class="pdf-ch-link"><span class="lang-fa">مبحث ۱: مقدمه و تکامل (۴۱ صفحه)</span><span class="lang-en">Module 1 PDF (41 pp.)</span></a><a href="exports/chapters/ch02.pdf" download class="pdf-ch-link"><span class="lang-fa">مبحث ۲: بافت‌شناسی و سیناپس (۳۴ صفحه)</span><span class="lang-en">Module 2 PDF (34 pp.)</span></a><a href="exports/chapters/ch03.pdf" download class="pdf-ch-link"><span class="lang-fa">مبحث ۳: نخاع و راه‌ها (۴۵ صفحه)</span><span class="lang-en">Module 3 PDF (45 pp.)</span></a><a href="exports/chapters/ch04.pdf" download class="pdf-ch-link"><span class="lang-fa">مبحث ۴: بصل‌النخاع و پل (۴۴ صفحه)</span><span class="lang-en">Module 4 PDF (44 pp.)</span></a><a href="exports/chapters/ch05.pdf" download class="pdf-ch-link"><span class="lang-fa">مبحث ۵: مخچه (۳۹ صفحه)</span><span class="lang-en">Module 5 PDF (39 pp.)</span></a><a href="exports/chapters/ch06.pdf" download class="pdf-ch-link"><span class="lang-fa">مبحث ۶: مغز میانی (۳۲ صفحه)</span><span class="lang-en">Module 6 PDF (32 pp.)</span></a><a href="exports/chapters/ch07.pdf" download class="pdf-ch-link"><span class="lang-fa">مبحث ۷: دیانسفال (۳۷ صفحه)</span><span class="lang-en">Module 7 PDF (37 pp.)</span></a><a href="exports/chapters/ch08.pdf" download class="pdf-ch-link"><span class="lang-fa">مبحث ۸: تلانسفال (۴۱ صفحه)</span><span class="lang-en">Module 8 PDF (41 pp.)</span></a><a href="exports/chapters/ch09.pdf" download class="pdf-ch-link"><span class="lang-fa">مبحث ۹: کمیسورهای مغزی (۲۴ صفحه)</span><span class="lang-en">Module 9 PDF (24 pp.)</span></a>
         </div>
       </div>
 
@@ -327,21 +298,6 @@
         </div>
         <h1 id="heroTitle" class="hero-title"></h1>
         <p id="heroLead" class="hero-lead"></p>
-
-        <div class="module-print-toolbar" role="toolbar" aria-label="چاپ جداگانهٔ هر بخش / Print each part separately">
-          <span class="module-print-label"><span aria-hidden="true">🖨</span> <span class="lang-fa">چاپ جداگانه:</span><span class="lang-en">Print separately:</span></span>
-          <button type="button" class="print-part-btn" data-print-part="module" title="چاپ این مبحث / Print this module"><span class="lang-fa">چاپ این مبحث</span><span class="lang-en">Print this module</span></button>
-          <button type="button" class="print-part-btn" data-print-part="summary" title="چاپ خلاصهٔ شب‌امتحانی / Print the summary"><span class="lang-fa">چاپ خلاصه</span><span class="lang-en">Print summary</span></button>
-          <button type="button" class="print-part-btn" data-print-part="quiz" title="چاپ سؤالات این مبحث / Print this module's questions"><span class="lang-fa">چاپ سؤالات</span><span class="lang-en">Print questions</span></button>
-          <span class="module-print-font">
-            <span class="lang-fa">اندازهٔ قلم</span><span class="lang-en">Font size</span>
-            <span class="font-size-control">
-              <button type="button" class="font-size-btn" data-font-act="dec" title="کوچک‌تر کردن قلم / Decrease font size" aria-label="کوچک‌تر کردن قلم / Decrease font size">A−</button>
-              <button type="button" class="font-size-btn font-scale-reset" data-font-act="reset" title="بازنشانی اندازهٔ قلم / Reset font size" aria-label="بازنشانی اندازهٔ قلم / Reset font size"><span class="font-scale-value" dir="ltr">100%</span></button>
-              <button type="button" class="font-size-btn" data-font-act="inc" title="بزرگ‌تر کردن قلم / Increase font size" aria-label="بزرگ‌تر کردن قلم / Increase font size">A+</button>
-            </span>
-          </span>
-        </div>
 
         <nav class="quick-nav-grid" aria-label="دسترسی سریع بخش‌های جزوه">
           <a id="qnavStartGuide" href="#atlasContent" class="quick-nav-card">
@@ -424,11 +380,6 @@
             <h2 id="summaryTitleFa" class="special-title-fa lang-fa"></h2>
             <p id="summaryTitleEn" class="special-title-en lang-en"></p>
           </div>
-          <button type="button" class="action-pill-btn print-part-btn" data-print-part="summary" title="چاپ خلاصهٔ شب‌امتحانی / Print the summary">
-            <span aria-hidden="true">🖨</span>
-            <span class="lang-fa">چاپ خلاصه</span>
-            <span class="lang-en">Print summary</span>
-          </button>
           <a href="#ne-quiz-section" class="action-pill-btn">
             <span>📝</span>
             <span class="lang-fa">رفتن به آزمون</span>
@@ -447,13 +398,6 @@
             <p class="special-title-en lang-en">Topic Question Bank &amp; Interactive Quiz</p>
           </div>
           <div class="quiz-header-actions">
-            <button type="button" class="quiz-reset-btn print-part-btn" data-print-part="quiz" title="چاپ سؤالات این مبحث / Print this module's questions">
-              <span aria-hidden="true">🖨</span>
-              <span class="quiz-reset-label">
-                <span class="lang-fa">چاپ سؤالات</span>
-                <span class="lang-en">Print questions</span>
-              </span>
-            </button>
             <button id="quizStudyModeBtn" type="button" class="quiz-study-btn" aria-pressed="false" title="نمایش همهٔ پاسخنامه تشریحی / Show All Answer Keys">
               <span aria-hidden="true">📖</span>
               <span class="quiz-reset-label">

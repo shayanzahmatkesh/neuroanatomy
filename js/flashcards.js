@@ -22,7 +22,6 @@
   let allCards = [];
   let loadedMods = new Set();
   let loadingPromise = null;
-  const pendingScripts = {}; // fileId -> Promise (never inject a module twice)
   let state = loadState();
   let activeMod = 'all';
   let activeType = 'all'; // all | due | basic_sciences | authored | summary | starred
@@ -62,24 +61,18 @@
       loadedMods.add(fileId);
       return Promise.resolve(modObj);
     }
-    if (pendingScripts[fileId]) return pendingScripts[fileId];
-    pendingScripts[fileId] = new Promise((resolve, reject) => {
+    return new Promise((resolve, reject) => {
       const sc = document.createElement('script');
       sc.src = `js/modules/${fileId}.js`;
       sc.async = true;
       sc.onload = () => {
-        delete pendingScripts[fileId];
         const found = (window.NA_MODULES || []).find(m => m && (m.id === fileId || m.number === modNum));
         if (found) loadedMods.add(fileId);
         resolve(found || null);
       };
-      sc.onerror = () => {
-        delete pendingScripts[fileId];
-        reject(new Error('Failed to load ' + fileId));
-      };
+      sc.onerror = () => reject(new Error('Failed to load ' + fileId));
       document.body.appendChild(sc);
     });
-    return pendingScripts[fileId];
   }
 
   function ensureAllModulesLoaded() {
@@ -108,10 +101,7 @@
               stemFa: q.stemFa || '',
               stemEn: q.stemEn || q.stemFa || '',
               options: q.options || [],
-              correctIndex: Math.min(
-                Math.max(0, Number(q.correctIndex) || 0),
-                Math.max(0, (q.options || []).length - 1)
-              ),
+              correctIndex: Number(q.correctIndex || 0),
               rationaleFa: q.rationaleFa || '',
               rationaleEn: q.rationaleEn || q.rationaleFa || ''
             });
@@ -344,10 +334,6 @@
     document.addEventListener('keydown', e => {
       if (!modalEl || modalEl.hidden) return;
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
-      // Space/Enter on a focused button already fires its click on keyup;
-      // flipping here too would double-activate (e.g. grade + flip).
-      if ((e.key === ' ' || e.key === 'Enter') && e.target.closest && e.target.closest('button, a')) return;
       if (e.key === 'Escape') { closeStudio(); return; }
       if (!deck.length) return;
       if (e.key === ' ' || e.key === 'Enter') {
@@ -411,11 +397,9 @@
     modalEl.querySelector('.fc-title').textContent = en
       ? 'Interactive Flashcards (Spaced Repetition)'
       : 'فلش‌کارت تعاملی علوم تشریح اعصاب (بومی)';
-    const mcqCount = allCards.filter(c => c.kind === 'mcq').length;
-    const sumCount = allCards.filter(c => c.kind === 'summary').length;
     modalEl.querySelector('.fc-subtitle').textContent = en
-      ? `${mcqCount} MCQs + ${sumCount} Exam-Night Summary Cards • SM-2 progress saved locally`
-      : `${faNum(mcqCount)} سؤال چهارگزینه‌ای + ${faNum(sumCount)} کارت خلاصهٔ شب‌امتحانی • ذخیرهٔ خودکار پیشرفت در مرورگر`;
+      ? '448 MCQs + 47 Exam-Night Summary Cards • SM-2 progress saved locally'
+      : '۴۴۸ سؤال چهارگزینه‌ای + ۴۷ کارت خلاصهٔ شب‌امتحانی • ذخیرهٔ خودکار پیشرفت در مرورگر';
 
     const sel = modalEl.querySelector('#fcModSelect');
     sel.innerHTML = `<option value="all">${en ? 'All Modules (9)' : 'همهٔ فصل‌ها (۹)'}</option>` +
@@ -555,7 +539,7 @@
     const stage = modalEl.querySelector('#fcStage');
     const en = isEnMode();
     if (!allCards.length) {
-      stage.innerHTML = `<div class="fc-loading">${en ? 'Loading bilingual flashcards…' : 'در حال بارگذاری فلش‌کارت‌های دوزبانه…'}</div>`;
+      stage.innerHTML = `<div class="fc-loading">${en ? 'Loading 495 bilingual flashcards...' : 'در حال بارگذاری ۴۹۵ فلش‌کارت دوزبانه...'}</div>`;
     }
     ensureAllModulesLoaded()
       .then(() => {

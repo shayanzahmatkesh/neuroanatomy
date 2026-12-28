@@ -1321,140 +1321,6 @@
     $$('[data-theme-switch]').forEach(b => b.classList.toggle('active', b.dataset.themeSwitch === mode));
   }
 
-  // ---------- Adjustable lesson font size ----------
-  // One scale for every control (header, homepage hero, module toolbar).
-  // CSS turns it into a real size via --lesson-font-size (17px desktop,
-  // 17.5px on mobile) so the default lesson text is never the old ~13px
-  // that the mobile html{font-size:14px} + 0.94rem combination produced.
-  const FONT_SCALE_KEY = STORAGE_PREFIX + 'font_scale';
-  const FONT_SCALE_MIN = 0.85;
-  const FONT_SCALE_MAX = 1.4;
-  const FONT_SCALE_STEP = 0.05;
-  let fontScale = 1;
-
-  function applyFontScale(scale, save) {
-    const clamped = Math.min(FONT_SCALE_MAX, Math.max(FONT_SCALE_MIN, Math.round(scale * 100) / 100));
-    fontScale = clamped;
-    document.documentElement.style.setProperty('--font-scale', String(clamped));
-    document.documentElement.setAttribute('data-font-scale', String(Math.round(clamped * 100)));
-    $$('.font-scale-value').forEach(el => { el.textContent = Math.round(clamped * 100) + '%'; });
-    $$('[data-font-act="dec"]').forEach(b => { b.disabled = clamped <= FONT_SCALE_MIN; });
-    $$('[data-font-act="inc"]').forEach(b => { b.disabled = clamped >= FONT_SCALE_MAX; });
-    if (save) {
-      try { localStorage.setItem(FONT_SCALE_KEY, String(clamped)); } catch (e) { /* private mode */ }
-    }
-  }
-
-  function initFontSize() {
-    let stored = NaN;
-    try { stored = parseFloat(localStorage.getItem(FONT_SCALE_KEY)); } catch (e) { /* ignore */ }
-    applyFontScale(Number.isFinite(stored) ? stored : 1, false);
-    $$('[data-font-act]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const act = btn.getAttribute('data-font-act');
-        if (act === 'inc') applyFontScale(fontScale + FONT_SCALE_STEP, true);
-        else if (act === 'dec') applyFontScale(fontScale - FONT_SCALE_STEP, true);
-        else applyFontScale(1, true);
-      });
-    });
-  }
-
-  // ---------- Per-part printing ----------
-  // Prints ONLY the requested part (whole module lesson, one chapter/
-  // section, the exam-night summary, or the question bank), the way the
-  // GI physiology portal does. The part is cloned into #printArea and
-  // @media print shows nothing else, so pagination stays in normal flow
-  // (no absolutely-positioned target that browsers clip after page 1).
-  // Figures keep their captions; interactive chrome is stripped.
-  const PRINT_STRIP_SELECTOR = [
-    '.print-part-btn', '.module-print-toolbar', '.quick-nav-grid',
-    '.quiz-filters', '.quiz-dashboard', '.quiz-header-actions',
-    '.chapter-controls', '.spread-controls', '.block-controls',
-    '.spread-add-bar', '.empty-hint', '.editor-only-el',
-    '.gallery-nav-btn', '.gallery-mobile-nav', '.gallery-thumbs',
-    '.gallery-header-tools', '.gallery-mob-btn',
-    '.gallery-zoom-btn', '.yt-library-tools', 'iframe', 'video',
-    '[data-print-part]', '[data-print-chapter]',
-    '.special-section-header a', '.special-section-header button'
-  ].join(', ');
-
-  function printCloneOf(el) {
-    if (!el) return null;
-    const clone = el.cloneNode(true);
-    clone.querySelectorAll(PRINT_STRIP_SELECTOR).forEach(n => n.remove());
-    // Buttons that are content (quiz options) stay as text; every other
-    // button/link chrome goes.
-    clone.querySelectorAll('button:not(.quiz-opt-btn)').forEach(n => n.remove());
-    clone.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
-    clone.removeAttribute('id');
-    clone.querySelectorAll('img').forEach(img => { img.loading = 'eager'; });
-    return clone;
-  }
-
-  function printPart(kind, chapterId) {
-    const sources = [];
-    if (kind === 'module') {
-      sources.push($('#atlasHero'), $('#atlasContent'));
-    } else if (kind === 'summary') {
-      sources.push($('#ne-summary-section'));
-    } else if (kind === 'quiz') {
-      sources.push($('#ne-quiz-section'));
-    } else if (kind === 'chapter' && chapterId) {
-      sources.push(document.getElementById(chapterId));
-    }
-    const clones = sources.map(printCloneOf).filter(Boolean);
-    if (!clones.length) return;
-
-    let area = $('#printArea');
-    if (!area) {
-      area = document.createElement('div');
-      area.id = 'printArea';
-      area.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(area);
-    }
-    area.innerHTML = '';
-    const head = document.createElement('div');
-    head.className = 'print-doc-head';
-    head.textContent = document.title;
-    area.appendChild(head);
-    clones.forEach(c => area.appendChild(c));
-
-    document.body.classList.add('printing-part');
-    const cleanup = () => {
-      document.body.classList.remove('printing-part');
-      area.innerHTML = '';
-      window.removeEventListener('afterprint', cleanup);
-    };
-    window.addEventListener('afterprint', cleanup);
-    window.print();
-  }
-
-  function bindPrintButtons() {
-    document.addEventListener('click', e => {
-      const chapterBtn = e.target.closest('[data-print-chapter]');
-      if (chapterBtn) {
-        e.preventDefault();
-        printPart('chapter', chapterBtn.getAttribute('data-print-chapter'));
-        return;
-      }
-      const partBtn = e.target.closest('[data-print-part]');
-      if (partBtn) {
-        e.preventDefault();
-        printPart(partBtn.getAttribute('data-print-part'));
-        return;
-      }
-      const modBtn = e.target.closest('[data-print-mod]');
-      if (modBtn) {
-        e.preventDefault();
-        const modId = modBtn.getAttribute('data-print-mod');
-        // Load/render the module first, then print only its lesson.
-        Promise.resolve(openModule(modId, null)).then(() => {
-          if (state.activeModId === modId) printPart('module');
-        });
-      }
-    });
-  }
-
   // ---------- Homepage Rendering ----------
   function buildWinterCardDecor(idx) {
     // Snow-capped winter cards on all modules
@@ -1519,7 +1385,7 @@
               <span class="lang-en">${chCount} Sections</span>
             </span>
             <span class="pmod-meta-pill">
-              <span class="lang-fa">خلاصهٔ شب‌امتحانی</span>
+              <span class="lang-fa">خلاصه شب‌امتحانی</span>
               <span class="lang-en">Exam Summary</span>
             </span>
             <span class="pmod-meta-pill">
@@ -1540,10 +1406,6 @@
           <button type="button" class="pmod-btn" data-open-mod="${id}" data-open-target="ne-quiz-section">
             <span class="lang-fa">📝 آزمون (${qCount})</span>
             <span class="lang-en">📝 Quiz (${qCount})</span>
-          </button>
-          <button type="button" class="pmod-btn print-mod-btn" data-print-mod="${id}" title="چاپ این مبحث / Print this module">
-            <span class="lang-fa">🖨 چاپ مبحث</span>
-            <span class="lang-en">🖨 Print module</span>
           </button>
           <button type="button" class="pmod-btn fc-launch-btn" data-open-fc="${id}" title="مرور فلش‌کارت‌های این مبحث">
             <span class="lang-fa">🃏 فلش‌کارت</span>
@@ -1801,11 +1663,6 @@
             </div>
           </div>
           ${chControls}
-          <button type="button" class="print-part-btn chapter-print-btn" data-print-chapter="${ch.id}" title="چاپ این بخش / Print this section">
-            <span aria-hidden="true">🖨</span>
-            <span class="lang-fa">چاپ این بخش</span>
-            <span class="lang-en">Print section</span>
-          </button>
         </div>
         <div class="chapter-spreads"></div>
       `;
@@ -2123,7 +1980,7 @@
           </h3>
           <p class="yt-desc">
             <span class="lang-fa">${galleryText(v.descFa || '')}</span>
-            <span class="lang-en">${galleryText(v.descEn || '')}</span>
+            <span class="lang-en">${galleryText(v.titleEn || '')}</span>
           </p>
           <div class="yt-card-actions">
             <button type="button" class="yt-watch-inline-btn" data-play-yt="${galleryText(v.id)}">
@@ -3996,22 +3853,6 @@
         goHome({ fromPopstate: true });
       }
     });
-
-    // Plain hash assignments (flashcard jump link, pasted deep link while
-    // the page is already open) fire hashchange but not popstate.
-    window.addEventListener('hashchange', () => {
-      const route = parseRouteHash(window.location.hash);
-      if (route.view === 'module' && route.modId) {
-        if (state.activeModId === route.modId) {
-          const el = route.targetId ? document.getElementById(route.targetId) : null;
-          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        } else {
-          openModule(route.modId, route.targetId);
-        }
-      } else if (state.activeModId && (!window.location.hash || window.location.hash === '#home')) {
-        goHome();
-      }
-    });
   }
 
   function updateGalleryBox(box, chIdx, spIdx, idx) {
@@ -4205,8 +4046,6 @@
     }
     applyLang(state.langMode);
     applyTheme(state.themeMode);
-    initFontSize();
-    bindPrintButtons();
     renderHomepage();
     bindEvents();
     initSnowEffects();
