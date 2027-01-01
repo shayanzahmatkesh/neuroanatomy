@@ -1,30 +1,47 @@
 /* Native In-Browser Spaced-Repetition Flashcard Studio (SM-2 + localStorage)
-   Powers ALL 448 MCQs + 47 exam-night summary cards (495 bilingual cards) with zero external apps. */
+   Neuroanatomy portal (🧠, light-purple theme), adapted from the Bacteriology
+   js/flashcards.js system. Powers ALL module MCQs (faculty (professor) +
+   basic-sciences) + exam-night summary cards across all
+   9 neuroanatomy modules, bilingual FA/EN, with zero external apps.
+   Works standalone on flashcards.html (auto-open) and as an in-page modal
+   wherever [data-open-fc] triggers exist. */
 (function () {
   'use strict';
 
-  const STORAGE_KEY = 'neuroanatomy_native_fc_v1';
+  const STORAGE_KEY = 'neuroanatomy_fc_v1';
   const OPT_FA = ['الف', 'ب', 'ج', 'د', 'هـ'];
   const OPT_EN = ['A', 'B', 'C', 'D', 'E'];
-  const MOD_COUNT = 9;
-  const MOD_META = [
-    { id: 'mod1', num: 1, icon: '🧬', fa: 'مقدمه و تکامل', en: 'Introduction & Development' },
-    { id: 'mod2', num: 2, icon: '🔬', fa: 'بافت‌شناسی و سیناپس', en: 'Histology & Synapse' },
-    { id: 'mod3', num: 3, icon: '🦴', fa: 'نخاع و راه‌ها', en: 'Spinal Cord & Tracts' },
-    { id: 'mod4', num: 4, icon: '🧩', fa: 'بصل‌النخاع و پل', en: 'Medulla & Pons' },
-    { id: 'mod5', num: 5, icon: '🎯', fa: 'مخچه', en: 'Cerebellum' },
-    { id: 'mod6', num: 6, icon: '⚡', fa: 'مغز میانی', en: 'Midbrain' },
-    { id: 'mod7', num: 7, icon: '💎', fa: 'دیانسفال', en: 'Diencephalon' },
-    { id: 'mod8', num: 8, icon: '🧠', fa: 'تلانسفال', en: 'Telencephalon' },
-    { id: 'mod9', num: 9, icon: '🌉', fa: 'کمیسورهای مغزی', en: 'Cerebral Commissures' }
-  ];
+  const MOD_NUMS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+  const MOD_COUNT = MOD_NUMS.length;
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function getModMeta() {
+    return MOD_NUMS.map((num) => {
+      const id = 'mod' + String(num).padStart(2, '0');
+      const pm = (window.PORTAL_MODULES && (window.PORTAL_MODULES['mod' + num] || window.PORTAL_MODULES[id]))
+        || (window.GI_MODULES || []).find(m => m && Number(m.number) === num)
+        || {};
+      return {
+        id,
+        num,
+        icon: pm.icon || '📚',
+        fa: (pm.titleFa || ('مبحث ' + num)).replace(/^مبحث\s+[^:]+:\s*/, ''),
+        en: (pm.titleEn || ('Module ' + num)).replace(/^Module\s+\d+:\s*/i, '')
+      };
+    });
+  }
 
   let allCards = [];
   let loadedMods = new Set();
   let loadingPromise = null;
   let state = loadState();
   let activeMod = 'all';
-  let activeType = 'all'; // all | due | basic_sciences | authored | summary | starred
+  let activeType = 'all'; // all | due | professor | basic_sciences | summary | starred
   let deck = [];
   let cursor = 0;
   let flipped = false;
@@ -55,8 +72,8 @@
   }
 
   function ensureModuleScript(modNum) {
-    const fileId = 'mod0' + modNum;
-    const modObj = (window.NA_MODULES || []).find(m => m && (m.id === fileId || m.number === modNum));
+    const fileId = 'mod' + String(modNum).padStart(2, '0');
+    const modObj = (window.GI_MODULES || []).find(m => m && (m.id === fileId || Number(m.number) === modNum));
     if (modObj) {
       loadedMods.add(fileId);
       return Promise.resolve(modObj);
@@ -66,7 +83,7 @@
       sc.src = `js/modules/${fileId}.js`;
       sc.async = true;
       sc.onload = () => {
-        const found = (window.NA_MODULES || []).find(m => m && (m.id === fileId || m.number === modNum));
+        const found = (window.GI_MODULES || []).find(m => m && (m.id === fileId || Number(m.number) === modNum));
         if (found) loadedMods.add(fileId);
         resolve(found || null);
       };
@@ -78,15 +95,19 @@
   function ensureAllModulesLoaded() {
     if (allCards.length > 0 && loadedMods.size === MOD_COUNT) return Promise.resolve(allCards);
     if (loadingPromise) return loadingPromise;
-    loadingPromise = Promise.all(Array.from({ length: MOD_COUNT }, (_, i) => ensureModuleScript(i + 1)))
+    loadingPromise = Promise.all(MOD_NUMS.map((num) => ensureModuleScript(num)))
       .then(mods => {
         const cards = [];
         mods.forEach(mod => {
           if (!mod) return;
-          const modId = 'mod' + mod.number;
-          const meta = MOD_META.find(x => x.num === mod.number) || { icon: '🧠', fa: mod.titleFa, en: mod.titleEn };
-          // 1. MCQ Cards
+          const modId = 'mod' + String(mod.number).padStart(2, '0');
+          const meta = getModMeta().find(x => x.num === Number(mod.number)) || { icon: '📚', fa: mod.titleFa, en: mod.titleEn };
+          const secTitle = {};
+          (mod.sections || []).forEach(s => { secTitle[s.id] = { fa: s.titleFa || '', en: s.titleEn || s.titleFa || '' }; });
+          // 1. MCQ Cards — every question of the module, truthfully typed
           (mod.quiz || []).forEach((q, qi) => {
+            const qt = (q.questionType === 'basic_sciences' || q.questionType === 'authored')
+              ? q.questionType : 'authored';
             cards.push({
               id: `${modId}-q-${q.id || qi}`,
               modId,
@@ -95,9 +116,11 @@
               modFa: meta.fa,
               modEn: meta.en,
               kind: 'mcq',
-              qType: q.questionType === 'basic_sciences' ? 'basic_sciences' : 'authored',
+              qType: qt,
               num: qi + 1,
               sectionId: q.sectionId || null,
+              sectionFa: (secTitle[q.sectionId] || {}).fa || '',
+              sectionEn: (secTitle[q.sectionId] || {}).en || '',
               stemFa: q.stemFa || '',
               stemEn: q.stemEn || q.stemFa || '',
               options: q.options || [],
@@ -106,7 +129,7 @@
               rationaleEn: q.rationaleEn || q.rationaleFa || ''
             });
           });
-          // 2. Summary Cards
+          // 2. Summary Cards — every exam-night summary card of the module
           (mod.summary || []).forEach((sc, si) => {
             cards.push({
               id: `${modId}-s-${si}`,
@@ -119,6 +142,8 @@
               qType: 'summary',
               num: si + 1,
               sectionId: null,
+              sectionFa: '',
+              sectionEn: '',
               titleFa: sc.titleFa || '',
               titleEn: sc.titleEn || sc.titleFa || '',
               points: sc.points || []
@@ -135,6 +160,8 @@
       });
     return loadingPromise;
   }
+
+  function countBy(pred) { return allCards.filter(pred).length; }
 
   function getCardRec(id) {
     return state[id] || { reps: 0, interval: 0, ease: 2.5, due: 0, starred: false };
@@ -182,7 +209,7 @@
       const rec = getCardRec(c.id);
       if (activeType === 'due') return rec.due === 0 || rec.due <= now;
       if (activeType === 'basic_sciences') return c.qType === 'basic_sciences';
-      if (activeType === 'authored') return c.qType === 'authored';
+      if (activeType === 'professor') return c.qType === 'authored';
       if (activeType === 'summary') return c.kind === 'summary';
       if (activeType === 'starred') return !!rec.starred;
       return true;
@@ -219,13 +246,16 @@
       <div class="fc-shell">
         <div class="fc-header">
           <div class="fc-title-wrap">
-            <span class="fc-logo" aria-hidden="true">🃏</span>
+            <span class="fc-logo" aria-hidden="true"><span aria-hidden="true" style="font-size:1.6rem;line-height:1">🧠</span></span>
             <div>
               <h2 class="fc-title"></h2>
               <div class="fc-subtitle"></div>
             </div>
           </div>
           <div class="fc-header-stats"></div>
+          <button type="button" class="fc-lang-btn" data-font-scale="down" title="کوچک‌تر کردن قلم">A−</button>
+          <button type="button" class="fc-lang-btn" data-font-scale="up" title="بزرگ‌تر کردن قلم">A+</button>
+          <button type="button" class="fc-lang-btn" id="fcLangBtn" title="FA / EN">EN</button>
           <button type="button" class="fc-close-btn" data-fc-close aria-label="Close">✕</button>
         </div>
 
@@ -250,9 +280,15 @@
     document.body.appendChild(div);
     modalEl = div;
 
-    // Event bindings
     div.addEventListener('click', e => {
       if (e.target.closest('[data-fc-close]')) { closeStudio(); return; }
+      if (e.target.closest('#fcLangBtn')) {
+        const en = !isEnMode();
+        document.documentElement.setAttribute('data-lang-mode', en ? 'en' : 'fa');
+        document.documentElement.setAttribute('lang', en ? 'en' : 'fa');
+        renderStudio();
+        return;
+      }
       const typeBtn = e.target.closest('[data-fc-type]');
       if (typeBtn) {
         activeType = typeBtn.getAttribute('data-fc-type');
@@ -267,22 +303,9 @@
         renderCardAndControls();
         return;
       }
-      if (e.target.closest('#fcFlipBtn') || (e.target.closest('#fcCardInner') && !e.target.closest('button,a'))) {
-        flipped = !flipped;
-        renderCardAndControls();
-        return;
-      }
       const gradeBtn = e.target.closest('[data-fc-grade]');
       if (gradeBtn) {
         gradeCurrent(Number(gradeBtn.getAttribute('data-fc-grade')));
-        return;
-      }
-      if (e.target.closest('#fcPrevBtn')) {
-        if (deck.length) { cursor = (cursor - 1 + deck.length) % deck.length; flipped = false; pickedOpt = null; renderCardAndControls(); }
-        return;
-      }
-      if (e.target.closest('#fcNextBtn')) {
-        if (deck.length) { cursor = (cursor + 1) % deck.length; flipped = false; pickedOpt = null; renderCardAndControls(); }
         return;
       }
       if (e.target.closest('[data-fc-star]')) {
@@ -300,10 +323,27 @@
       if (e.target.closest('#fcJumpBtn')) {
         const c = deck[cursor];
         if (c && c.sectionId) {
-          closeStudio();
-          window.location.hash = `#${c.modId}/${c.sectionId}`;
+          const route = `#mod${c.modNum}/${c.sectionId}`;
+          if (document.body && document.body.dataset.fcStandalone) {
+            window.location.href = 'index.html' + route;
+          } else {
+            closeStudio();
+            window.location.hash = route;
+          }
         }
         return;
+      }
+      if (e.target.closest('#fcPrevBtn')) {
+        if (deck.length) { cursor = (cursor - 1 + deck.length) % deck.length; flipped = false; pickedOpt = null; renderCardAndControls(); }
+        return;
+      }
+      if (e.target.closest('#fcNextBtn')) {
+        if (deck.length) { cursor = (cursor + 1) % deck.length; flipped = false; pickedOpt = null; renderCardAndControls(); }
+        return;
+      }
+      if (e.target.closest('#fcFlipBtn') || (e.target.closest('#fcCardInner') && !e.target.closest('button,a'))) {
+        flipped = !flipped;
+        renderCardAndControls();
       }
     });
 
@@ -349,7 +389,7 @@
       } else if (e.key.toLowerCase() === 's') {
         const btn = modalEl.querySelector('[data-fc-star]');
         if (btn) btn.click();
-      } else if (flipped && ['1','2','3','4'].includes(e.key)) {
+      } else if (flipped && ['1', '2', '3', '4'].includes(e.key)) {
         gradeCurrent(Number(e.key));
       }
     });
@@ -394,23 +434,34 @@
     if (!modalEl) return;
     const en = isEnMode();
     modalEl.querySelector('.fc-shell').setAttribute('dir', en ? 'ltr' : 'rtl');
+    modalEl.querySelector('#fcLangBtn').textContent = en ? 'فا' : 'EN';
+    const nQ = countBy(c => c.kind === 'mcq');
+    const nBs = countBy(c => c.qType === 'basic_sciences');
+    const nProf = countBy(c => c.qType === 'authored');
+    const nSum = countBy(c => c.kind === 'summary');
     modalEl.querySelector('.fc-title').textContent = en
-      ? 'Interactive Flashcards (Spaced Repetition)'
-      : 'فلش‌کارت تعاملی علوم تشریح اعصاب (بومی)';
-    modalEl.querySelector('.fc-subtitle').textContent = en
-      ? '448 MCQs + 47 Exam-Night Summary Cards • SM-2 progress saved locally'
-      : '۴۴۸ سؤال چهارگزینه‌ای + ۴۷ کارت خلاصهٔ شب‌امتحانی • ذخیرهٔ خودکار پیشرفت در مرورگر';
+      ? 'Interactive Neuroanatomy Flashcards (Spaced Repetition)'
+      : 'فلش‌کارت تعاملی علوم تشریح اعصاب';
+    modalEl.querySelector('.fc-subtitle').textContent = allCards.length
+      ? (en
+        ? `${nQ} MCQs (${nProf} authored + ${nBs} basic-sciences) + ${nSum} exam-night summary cards (9 modules) • SM-2 progress saved locally`
+        : `${faNum(nQ)} سؤال (${faNum(nProf)} سؤالات تألیفی + ${faNum(nBs)} سؤالات علوم پایه) + ${faNum(nSum)} کارت خلاصهٔ شب‌امتحانی (۹ مبحث) • ذخیرهٔ خودکار پیشرفت در مرورگر`)
+      : (en ? 'Loading…' : 'در حال بارگذاری…');
 
     const sel = modalEl.querySelector('#fcModSelect');
-    sel.innerHTML = `<option value="all">${en ? 'All Modules (9)' : 'همهٔ فصل‌ها (۹)'}</option>` +
-      MOD_META.map(m => `<option value="${m.id}" ${activeMod === m.id ? 'selected' : ''}>${m.icon} ${en ? `Mod ${m.num}: ${m.en}` : `فصل ${faNum(m.num)}: ${m.fa}`}</option>`).join('');
+    sel.innerHTML = `<option value="all">${en ? `All Modules (9) — ${allCards.length} cards` : `همهٔ مباحث (۹) — ${faNum(allCards.length)} کارت`}</option>` +
+      getModMeta().map(m => {
+        const n = countBy(c => c.modId === m.id);
+        const label = en ? `Module ${m.num}: ${m.en} (${n})` : `مبحث ${faNum(m.num)}: ${m.fa} (${faNum(n)})`;
+        return `<option value="${m.id}" ${activeMod === m.id ? 'selected' : ''}>${m.icon} ${esc(label)}</option>`;
+      }).join('');
     sel.value = activeMod;
 
     const types = [
       ['all', en ? 'All' : 'همه'],
       ['due', en ? 'Due Now' : 'مرور امروز'],
-      ['basic_sciences', en ? 'Basic Sci' : 'علوم پایه'],
-      ['authored', en ? 'Authored' : 'تألیفی'],
+      ['basic_sciences', en ? 'Basic Sciences Questions' : 'سؤالات علوم پایه'],
+      ['authored', en ? 'Authored Questions' : 'سؤالات تألیفی'],
       ['summary', en ? 'Summaries' : 'خلاصه‌ها'],
       ['starred', en ? '★ Starred' : '★ نشان‌شده']
     ];
@@ -434,7 +485,7 @@
 
     if (!deck.length) {
       fill.style.width = '100%';
-      stage.innerHTML = `<div class="fc-empty"><div style="font-size:2.4rem">🎉</div><strong>${en ? 'No cards match this filter!' : 'کارتی در این فیلتر باقی نمانده!'}</strong><p>${en ? 'Try switching to All Cards or another chapter.' : 'فیلتر را روی «همه» بگذارید یا فصل دیگری را انتخاب کنید.'}</p></div>`;
+      stage.innerHTML = `<div class="fc-empty"><div style="font-size:2.4rem">🎉</div><strong>${en ? 'No cards match this filter!' : 'کارتی در این فیلتر باقی نمانده!'}</strong><p>${en ? 'Try switching to All Cards or another module.' : 'فیلتر را روی «همه» بگذارید یا مبحث دیگری را انتخاب کنید.'}</p></div>`;
       ctrls.innerHTML = '';
       return;
     }
@@ -447,13 +498,18 @@
     const typeBadge = c.kind === 'summary'
       ? `<span class="fc-badge is-sum">${en ? 'Summary' : 'خلاصهٔ شب‌امتحانی'}</span>`
       : c.qType === 'basic_sciences'
-        ? `<span class="fc-badge is-bs">${en ? 'Basic Sciences' : 'علوم پایه'}</span>`
-        : `<span class="fc-badge">${en ? 'Authored MCQ' : 'سؤال تألیفی'}</span>`;
+        ? `<span class="fc-badge is-bs">${en ? 'Basic Sciences' : 'سؤالات علوم پایه'}</span>`
+        : c.qType === 'authored'
+          ? `<span class="fc-badge is-cha">${en ? 'Authored Questions' : 'سؤالات تألیفی'}</span>`
+          : `<span class="fc-badge">${en ? 'Authored Questions' : 'سؤالات تألیفی'}</span>`;
 
     const counterTxt = en ? `${cursor + 1} / ${deck.length}` : `${faNum(cursor + 1)} از ${faNum(deck.length)}`;
+    const secTxt = (en ? c.sectionEn : c.sectionFa)
+      ? `<span class="fc-card-sec">${esc(en ? c.sectionEn : c.sectionFa)}</span>` : '';
     const topMeta = `
       <div class="fc-card-meta">
-        <span class="fc-card-ch">${c.modIcon} ${en ? `Ch ${c.modNum}: ${c.modEn}` : `فصل ${faNum(c.modNum)}: ${c.modFa}`}</span>
+        <span class="fc-card-ch">${c.modIcon} ${en ? `Module ${c.modNum}: ${esc(c.modEn)}` : `مبحث ${faNum(c.modNum)}: ${esc(c.modFa)}`}</span>
+        ${secTxt}
         <div class="fc-card-badges">
           ${typeBadge}
           <span class="fc-counter">${counterTxt}</span>
@@ -468,9 +524,9 @@
       const optLabels = en ? OPT_EN : OPT_FA;
       const optsHtml = (c.options || []).map((o, oi) => {
         const txt = typeof o === 'object' ? (en ? (o.en || o.fa) : (o.fa || o.en)) : String(o);
-        return `<button type="button" class="fc-opt-btn" data-fc-opt="${oi}"><span class="fc-opt-lbl">${optLabels[oi] || oi + 1}</span><span>${txt}</span></button>`;
+        return `<button type="button" class="fc-opt-btn" data-fc-opt="${oi}"><span class="fc-opt-lbl">${optLabels[oi] || oi + 1}</span><span>${esc(txt)}</span></button>`;
       }).join('');
-      frontBody = `<div class="fc-stem">${stem}</div><div class="fc-opts-grid">${optsHtml}</div><div class="fc-hint">${en ? 'Pick an option or press Space / click card to reveal answer' : 'یک گزینه انتخاب کنید یا برای دیدن پاسخ، روی کارت بزنید (Space)'}</div>`;
+      frontBody = `<div class="fc-stem">${esc(stem)}</div><div class="fc-opts-grid">${optsHtml}</div><div class="fc-hint">${en ? 'Pick an option or press Space / click card to reveal answer' : 'یک گزینه انتخاب کنید یا برای دیدن پاسخ، روی کارت بزنید (Space)'}</div>`;
 
       const corrObj = c.options[c.correctIndex];
       const corrTxt = typeof corrObj === 'object' ? (en ? (corrObj.en || corrObj.fa) : (corrObj.fa || corrObj.en)) : String(corrObj || '');
@@ -484,19 +540,19 @@
         ${statusBanner}
         <div class="fc-answer-box">
           <span class="fc-ans-lbl">${en ? 'Correct Answer' : 'پاسخ صحیح'}: ${optLabels[c.correctIndex] || ''}</span>
-          <div class="fc-ans-txt">${corrTxt}</div>
+          <div class="fc-ans-txt">${esc(corrTxt)}</div>
         </div>
-        ${rat ? `<div class="fc-rationale">${rat}</div>` : ''}
+        ${rat ? `<div class="fc-rationale">${esc(rat)}</div>` : ''}
         ${c.sectionId ? `<button type="button" class="fc-jump-link" id="fcJumpBtn">📖 ${en ? 'Open section in guide' : 'مطالعهٔ این بخش در جزوه'}</button>` : ''}
       `;
     } else {
       const title = en ? c.titleEn : c.titleFa;
-      frontBody = `<div class="fc-sum-prompt">${en ? 'Recall the key points for:' : 'نکات کلیدی این محور را به یاد بیاورید:'}</div><div class="fc-stem is-big">${title}</div><div class="fc-hint">${en ? 'Press Space or click to check summary points' : 'برای مقایسه با خلاصهٔ شب‌امتحانی کلیک کنید (Space)'}</div>`;
+      frontBody = `<div class="fc-sum-prompt">${en ? 'Recall the key points for:' : 'نکات کلیدی این محور را به یاد بیاورید:'}</div><div class="fc-stem is-big">${esc(title)}</div><div class="fc-hint">${en ? 'Press Space or click to check summary points' : 'برای مقایسه با خلاصهٔ شب‌امتحانی کلیک کنید (Space)'}</div>`;
       const pts = (c.points || []).map(p => {
         const txt = typeof p === 'object' ? (en ? (p.en || p.fa) : (p.fa || p.en)) : String(p);
-        return `<li>${txt}</li>`;
+        return `<li>${esc(txt)}</li>`;
       }).join('');
-      backBody = `<div class="fc-answer-box is-sum"><span class="fc-ans-lbl">${title}</span><ul class="fc-sum-list">${pts}</ul></div>`;
+      backBody = `<div class="fc-answer-box is-sum"><span class="fc-ans-lbl">${esc(title)}</span><ul class="fc-sum-list">${pts}</ul></div>`;
     }
 
     stage.innerHTML = `
@@ -539,7 +595,7 @@
     const stage = modalEl.querySelector('#fcStage');
     const en = isEnMode();
     if (!allCards.length) {
-      stage.innerHTML = `<div class="fc-loading">${en ? 'Loading 495 bilingual flashcards...' : 'در حال بارگذاری ۴۹۵ فلش‌کارت دوزبانه...'}</div>`;
+      stage.innerHTML = `<div class="fc-loading">${en ? 'Loading bilingual flashcards…' : 'در حال بارگذاری فلش‌کارت‌های دوزبانه…'}</div>`;
     }
     ensureAllModulesLoaded()
       .then(() => {
@@ -547,7 +603,7 @@
         renderStudio();
       })
       .catch(err => {
-        stage.innerHTML = `<div class="fc-empty">⚠️ ${en ? 'Could not load cards: ' : 'خطا در بارگذاری کارت‌ها: '}${err.message}</div>`;
+        stage.innerHTML = `<div class="fc-empty">⚠️ ${en ? 'Could not load cards: ' : 'خطا در بارگذاری کارت‌ها: '}${esc(err.message)}</div>`;
       });
   }
 
@@ -555,10 +611,36 @@
     if (!modalEl) return;
     modalEl.hidden = true;
     document.body.style.overflow = '';
+    // Standalone flashcards page: closing returns to the portal home.
+    if (document.body && document.body.dataset.fcStandalone) {
+      window.location.href = 'index.html';
+    }
   }
 
-  // Global entry points + delegated triggers
+  // Global entry points + delegated triggers (same contract as Bacteriology)
   window.openFlashcards = openStudio;
+  window.GI_FC = {
+    open: openStudio,
+    counts: function () {
+      const per = {};
+      getModMeta().forEach(m => {
+        per[m.id] = {
+          total: countBy(c => c.modId === m.id),
+          mcq: countBy(c => c.modId === m.id && c.kind === 'mcq'),
+          summary: countBy(c => c.modId === m.id && c.kind === 'summary')
+        };
+      });
+      return {
+        total: allCards.length,
+        mcq: countBy(c => c.kind === 'mcq'),
+        basic_sciences: countBy(c => c.qType === 'basic_sciences'),
+        authored: countBy(c => c.qType === 'authored'),
+        summary: countBy(c => c.kind === 'summary'),
+        perModule: per
+      };
+    },
+    loaded: function () { return ensureAllModulesLoaded(); }
+  };
   document.addEventListener('click', e => {
     const btn = e.target.closest('[data-open-fc], #openFlashcardsBtn');
     if (!btn) return;

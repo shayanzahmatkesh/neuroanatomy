@@ -6,9 +6,6 @@
 <title>مایندمپ علوم تشریح اعصاب</title>
 <meta name="description" content="نقشه ذهنی تعاملی نه مبحث علوم تشریح اعصاب">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='48' font-size='46'%3E🧠%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f5f3ff;--bg2:#faf8ff;--card:#fff;--text:#18181F;--muted:#7c6aa8;--border:#ddd6fe;
@@ -71,9 +68,25 @@ button.primary{background:linear-gradient(135deg,#a78bfa,#4c1d95);color:#fff;bor
   #world{position:static;transform:none!important;padding:10px}
   .children{display:flex!important}
 }
+/* v4-overflow */ html,body{overflow-x:clip;max-width:100vw}
+/* v4-mindmap-mobile */ @media(max-width:760px){header{flex-wrap:wrap}.brand{min-width:0}.brand p{white-space:normal}.search input{width:130px}.tools{flex-wrap:wrap}}
 </style>
-</head>
+<link rel="stylesheet" href="css/fonts.css"></head>
 <body>
+<!-- v3 shared toolbar -->
+<style>.v3-bar{position:sticky;top:0;z-index:9999;display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;justify-content:center;padding:.55rem .7rem;background:var(--surface-card,#fff);border-bottom:1.5px solid var(--border-subtle,rgba(0,0,0,.12));font-family:inherit}
+.v3-bar a,.v3-bar button{display:inline-flex;align-items:center;gap:.3rem;padding:.42rem .8rem;border-radius:999px;border:1.5px solid var(--accent-primary,#7c3aed);color:var(--accent-primary,#7c3aed);background:transparent;text-decoration:none;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+.v3-bar a:hover,.v3-bar button:hover{background:var(--accent-primary,#7c3aed);color:#fff}
+.v3-snow{position:fixed;inset:0;pointer-events:none;z-index:9998;background-image:radial-gradient(circle,rgba(255,255,255,.95) 1.6px,transparent 1.7px),radial-gradient(circle,rgba(255,255,255,.8) 1.1px,transparent 1.2px);background-size:90px 90px,55px 55px;background-position:0 0,25px 35px;animation:v3snow 9s linear infinite}
+@keyframes v3snow{to{background-position:0 90px,25px 145px}}
+html[data-theme="dark"] body{background:#14101f!important;color:#f1eefc!important}</style>
+<nav class="v3-bar" aria-label="ابزارها / Tools">
+<a href="index.html">← بازگشت / Back</a><a href="flashcards.html">🃏 فلش‌کارت</a><a href="games.html">🎲 اتاق بازی</a><a href="videos.html">🎬 ویدیوها</a><a href="mindmap.html">🧠 نقشهٔ ذهنی</a>
+<button type="button" onclick="var h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('v3-theme',h.dataset.theme)}catch(e){}">☾ تیره / Dark</button>
+<button type="button" onclick="var s=document.querySelector('.v3-snow');if(s)s.remove();else{var d=document.createElement('div');d.className='v3-snow';document.body.appendChild(d)}">❄️ برف / Snow</button>
+</nav>
+<script>try{var t=localStorage.getItem('v3-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
 <canvas id="snow" aria-hidden="true"></canvas>
 <header>
   <div class="brand">

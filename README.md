@@ -1,24 +1,50 @@
-# پورتال جامع علوم تشریح اعصاب
+# Neuroanatomy
 
-جزوهٔ تعاملی دوزبانهٔ (فارسی/انگلیسی) علوم تشریح اعصاب — گروه علوم تشریح، دانشکدهٔ پزشکی، دانشگاه علوم پزشکی سمنان.
+A bilingual (Persian/English) study portal for the nervous system from its development and histology through the spinal cord, brainstem, cerebellum, diencephalon, telencephalon, and brain commissures. It follows the lectures of **Dr. Behpour Yousefi**, Department of Anatomical Sciences, School of Medicine, Semnan University of Medical Sciences (SEMUMS).
 
-- **وب‌سایت:** [shayanzahmatkesh.github.io/neuroanatomy](https://shayanzahmatkesh.github.io/neuroanatomy/)
-- **مدرس:** دکتر بهپور یوسفی (Dr. Behpour Yousefi)
-- **نویسندگان:** شایان زحمت‌کش، امیرعلی عرب احمدی، اوستا نامور، امیرعباس سهیلی، رسول حمایتی، مهسا امینی، زهرا کمیزی
-- **کانال تلگرام:** [@semums_med59jozve](https://t.me/semums_med59jozve)
+**Live site:** https://shayanzahmatkesh.github.io/neuroanatomy/
 
-## محتوا
-- **۹ مبحث، ۹۶ بخش آموزشی، ۴۵۱ تصویر و دیاگرام تشریحی یکتا و پالایش‌شده با عنوان و کپشن دوزبانه**
-- **۴۴۸ سؤال تعاملی** (۲۷۳ علوم پایه + ۱۷۵ تألیفی) با پاسخنامهٔ تشریحی دوزبانه
-- **خلاصهٔ شب‌امتحانی** هر مبحث، **مایندمپ تعاملی** (`mindmap.html`) و ویدیوهای آموزشی
+**Offline copy:** download the repository as a ZIP from GitHub (Code → Download ZIP), unzip it, and open `index.html` — or serve the folder locally (below). Flashcards, games, and the PDFs work without a connection; YouTube videos need one.
 
-## فایل‌های قابل دانلود (`exports/`)
-- `exports/neuroanatomy_complete_guide_fa.pdf` — جزوه کامل + بانک سؤالات و پاسخنامه (۱۸۵ صفحه، ~۵۲ مگابایت؛ فهرست تک‌صفحه‌ای کلیک‌پذیر، ارجاع‌های `(شکل ...)` کلیک‌پذیر و پالایش‌شده بدون خط زیر، ۴۵۱ تصویر پالایش‌شده بدون تکرار، اصطلاحات انگلیسی پرانتزدار، QR کد، هدر وزیرمتن، شماره‌صفحهٔ نهنگ بنفش و جداول مرور سریع اعصاب کرانیال و سندرم‌های عروقی)
-- `exports/neuroanatomy_handout_fa.pdf` — جزوه بدون سؤالات (۱۴۹ صفحه، ~۴۹ مگابایت)
-- `exports/neuroanatomy_questions_fa.pdf` — بانک سؤالات + پاسخنامه تشریحی (۴۲ صفحه، ~۵ مگابایت)
+## What's inside
 
-## فلش‌کارت بومی تعاملی (بدون نیاز به نرم‌افزار جانبی)
-وبسایت شامل استودیوی **فلش‌کارت بومی با الگوریتم تکرار فاصله‌دار (SM-2)** و **۴۹۵ کارت دوزبانه** (۴۴۸ سؤال چهارگزینه‌ای + ۴۷ کارت خلاصهٔ شب‌امتحانی) است:
-- از دکمهٔ «🃏 فلش‌کارت تعاملی» در بالای صفحه (یا دکمهٔ فلش‌کارت روی هر مبحث) مستقیماً داخل مرورگر باز می‌شود.
-- پیشرفت مرور، سطح تسلط و کارت‌های نشان‌شده به‌صورت خودکار در `localStorage` مرورگر ذخیره می‌شوند.
-- میانبرهای صفحه‌کلید: `Space` (برگرداندن کارت)، `1–4` (امتیازدهی دوباره/سخت/خوب/آسان)، `← / →` (کارت بعدی/قبلی)، `S` (نشان‌گذاری) و `Esc` (بستن).
+1. Introduction and Development of the Nervous System
+2. Neural Histology and the Synapse
+3. The Spinal Cord and Its Tracts
+4. Medulla Oblongata and Pons
+5. The Cerebellum
+6. The Midbrain
+7. Diencephalon
+8. Telencephalon and Cerebral Cortex
+9. Brain Commissures
+
+Across the 9 modules: **96 sections, 451 captioned figures, and 448 questions** with descriptive answer keys, an exam-eve summary at the end of every module, 20 curated YouTube videos, spaced-repetition flashcards (SM-2) built from every question and summary, a small games room, and an interactive mindmap.
+
+## Print editions
+
+In `exports/`:
+
+- `neuroanatomy_complete_guide_fa.pdf` — the full Persian guide with questions and answer keys
+- `neuroanatomy_handout_fa.pdf` — lessons and summaries only
+- `neuroanatomy_questions_fa.pdf` — question bank with answer keys
+- `neuroanatomy-ch01.pdf` … `neuroanatomy-ch09.pdf` — one PDF per module, with its questions
+
+The PDFs are typeset with the SEMUMS design studio: A4, clickable table of contents and bookmarks, studio cover, session covers, header, and footer.
+
+## Running it locally
+
+```bash
+git clone https://github.com/shayanzahmatkesh/neuroanatomy.git
+cd neuroanatomy
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000`. It is plain HTML, CSS, and JavaScript — no build step.
+
+## Credits
+
+- **Instructor:** Dr. Behpour Yousefi
+- **Authors:** Shayan Zahmatkesh, Amirali Arab Ahmadi, Avesta Namvar, AmirAbbas Soheili, Rasoul Hemayati, Mahsa Amini, and Zahra Kamizi
+- **Course notes channel:** [@semums_med59jozve](https://t.me/semums_med59jozve)
+
+For educational use. Please credit the authors and instructor if you reuse any part of it.

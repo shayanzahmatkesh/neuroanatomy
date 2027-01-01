@@ -1,33 +1,11 @@
 {
-  "name": "پورتال جامع علوم تشریح اعصاب",
-  "short_name": "علوم تشریح اعصاب",
-  "description": "نه مبحث آموزشی دوزبانهٔ علوم تشریح اعصاب با خلاصهٔ شب‌امتحانی، مایندمپ و بانک سؤالات تألیفی و علوم پایه",
-  "lang": "fa",
-  "dir": "rtl",
-  "theme_color": "#7C3AED",
-  "background_color": "#FBFAFF",
-  "department": "گروه علوم تشریح",
-  "university": "دانشگاه علوم پزشکی سمنان",
-  "instructor_fa": "دکتر بهپور یوسفی",
-  "instructor_en": "Dr. Behpour Yousefi",
-  "modules": 9,
-  "mindmap": true,
-  "authors_fa": [
-    "شایان زحمت‌کش",
-    "امیرعلی عرب احمدی",
-    "اوستا نامور",
-    "امیرعباس سهیلی",
-    "رسول حمایتی",
-    "مهسا امینی",
-    "زهرا کمیزی"
-  ],
-  "authors_en": [
-    "Shayan Zahmatkesh",
-    "Amirali Arab Ahmadi",
-    "Avesta Namvar",
-    "AmirAbbas Soheili",
-    "Rasoul Hemayati",
-    "Mahsa Amini",
-    "Zahra Kamizi"
-  ]
+ "name": "Neuroanatomy",
+ "short_name": "Neuroanatomy",
+ "lang": "fa",
+ "dir": "rtl",
+ "start_url": ".",
+ "display": "standalone",
+ "background_color": "#f5f0ff",
+ "theme_color": "#6d28d9",
+ "description": "Bilingual Neuroanatomy study portal — Dr. Behpour Yousefi, SEMUMS"
 }
